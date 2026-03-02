@@ -1,0 +1,83 @@
+// Prisma schema for Samta PoC
+// Defines the core data models for the psychometric assessment platform.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── User ────────────────────────────────────────────────────────────────────
+// Represents a participant in the assessment.
+// Authentication is UID + password (no email in Milestone 1).
+// UID is auto-generated in the format SAMTA-XXXX (e.g. SAMTA-4F2X).
+model User {
+  id           String    @id @default(uuid())
+  uid          String    @unique // Human-readable identifier e.g. SAMTA-4F2X
+  name         String
+  passwordHash String    // bcrypt hash — never store plaintext
+  createdAt    DateTime  @default(now())
+
+  sessions Session[]
+}
+
+// ─── Session ─────────────────────────────────────────────────────────────────
+// Represents a single assessment run for a user.
+// Language can switch mid-assessment; language field tracks the CURRENT language.
+// totalScore is null until the session is COMPLETED and scoring is calculated (Milestone 3).
+model Session {
+  id          String        @id @default(uuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  language    String        // 'en' | 'hi' — active language at any point in the session
+  status      SessionStatus @default(IN_PROGRESS)
+  startedAt   DateTime      @default(now())
+  completedAt DateTime?     // Set when status transitions to COMPLETED
+  totalScore  Int?          // PSS-10 score (0–40); populated in Milestone 3
+
+  responses Response[]
+}
+
+enum SessionStatus {
+  IN_PROGRESS
+  COMPLETED
+  ABANDONED
+}
+
+// ─── Question ─────────────────────────────────────────────────────────────────
+// Stores PSS-10 questions in both English and Hindi.
+// isReversed flags items 4, 5, 7, 8 for reverse scoring (Milestone 3).
+// orderIndex determines presentation order (1–10).
+model Question {
+  id         String  @id @default(uuid())
+  orderIndex Int     @unique // 1-based order (PSS-10 Q1 through Q10)
+  textEn     String  // English question text
+  textHi     String  // Validated Hindi translation
+  isReversed Boolean @default(false) // true for PSS-10 items 4, 5, 7, 8
+
+  responses Response[]
+}
+
+// ─── Response ────────────────────────────────────────────────────────────────
+// Stores the participant's response to a single question within a session.
+// audioUrl: path/URL of the uploaded WAV recording (stored after Sarvam STT upload).
+// transcription: text returned by Sarvam STT for this response.
+// rawScore: numeric value (0–4) extracted from transcription (Milestone 2).
+// language: language active at the time this response was recorded.
+model Response {
+  id            String   @id @default(uuid())
+  sessionId     String
+  session       Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  questionId    String
+  question      Question @relation(fields: [questionId], references: [id])
+  audioUrl      String?  // Populated after audio is uploaded/stored
+  transcription String?  // Populated after Sarvam STT processes the audio
+  rawScore      Int?     // 0–4; populated after answer mapping (Milestone 2)
+  language      String   // Language active when this response was captured
+  createdAt     DateTime @default(now())
+
+  @@unique([sessionId, questionId]) // One response per question per session
+}
