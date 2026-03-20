@@ -15,6 +15,34 @@ const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
+// ─── CORS ────────────────────────────────────────────────────────────────────
+// Allow requests from React frontend. In production, this uses ALLOWED_ORIGIN.
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      // Allow requests with no origin (like mobile apps or curl requests)
+      if (!origin) return callback(null, true);
+
+      const allowedOrigin = process.env.ALLOWED_ORIGIN
+        ? process.env.ALLOWED_ORIGIN.replace(/\/$/, '') // remove trailing slash
+        : 'https://samta.yourdomain.com';
+
+      const allowedList = [
+        'http://localhost:5173',
+        'http://localhost:3000',
+        allowedOrigin,
+      ];
+
+      if (allowedList.includes(origin) || process.env.NODE_ENV !== 'production') {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
+    credentials: true,
+  })
+);
+
 // ─── Security ─────────────────────────────────────────────────────────────────
 // Helmet sets sensible HTTP security headers
 app.use(helmet());
@@ -39,19 +67,6 @@ if (process.env.NODE_ENV !== 'test') {
   app.use('/api', generalLimiter);
   app.use('/api/auth', authLimiter);
 }
-
-// ─── CORS ────────────────────────────────────────────────────────────────────
-// Allow requests from the React frontend in development.
-// In production (Milestone 3), replace with explicit origin allowlist.
-app.use(
-  cors({
-    origin:
-      process.env.NODE_ENV === 'production'
-        ? process.env.ALLOWED_ORIGIN || 'https://samta.yourdomain.com'
-        : ['http://localhost:5173', 'http://localhost:3000'],
-    credentials: true,
-  })
-);
 
 // ─── Body parsing ─────────────────────────────────────────────────────────────
 app.use(express.json({ limit: '1mb' }));
