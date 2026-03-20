@@ -20,14 +20,19 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 async function apiFetch(endpoint, options = {}) {
   const token = localStorage.getItem('samta_token');
 
-  const headers = {
-    'Content-Type': 'application/json',
-    ...(token && { Authorization: `Bearer ${token}` }),
-    ...options.headers,
-  };
+  // Don't force Content-Type for FormData (browser sets multipart boundary)
+  const headers = options.skipContentType
+    ? { ...(token && { Authorization: `Bearer ${token}` }), ...options.headers }
+    : {
+        'Content-Type': 'application/json',
+        ...(token && { Authorization: `Bearer ${token}` }),
+        ...options.headers,
+      };
+
+  const { skipContentType: _, ...fetchOptions } = options;
 
   const response = await fetch(`${BASE_URL}${endpoint}`, {
-    ...options,
+    ...fetchOptions,
     headers,
   });
 
@@ -147,3 +152,100 @@ export async function speechToText(audioBlob, language = 'en') {
 
   return response.json();
 }
+
+// ─── Session ──────────────────────────────────────────────────────────────────
+
+/**
+ * Creates a new PSS-10 assessment session.
+ *
+ * @param {string} language - 'en' | 'hi'
+ * @returns {Promise<{ sessionId, questionIndex, totalQuestions, questionText, audioBase64 }>}
+ */
+export async function createSession(language) {
+  return apiFetch('/sessions', {
+    method: 'POST',
+    body: JSON.stringify({ language }),
+  });
+}
+
+/**
+ * Submits one audio turn and receives the next prompt.
+ *
+ * @param {string} sessionId
+ * @param {Blob} audioBlob - WAV audio blob from MediaRecorder
+ * @param {string} language - 'en' | 'hi'
+ * @returns {Promise<{ isComplete, questionIndex, tier, transcript, score, totalScore?, responseText, audioBase64 }>}
+ */
+export async function submitTurn(sessionId, audioBlob, language) {
+  const formData = new FormData();
+  formData.append('audio', audioBlob, 'response.wav');
+  formData.append('language', language);
+  // skipContentType: true — browser sets multipart boundary automatically
+  return apiFetch(`/sessions/${sessionId}/turn`, {
+    method: 'POST',
+    body: formData,
+    skipContentType: true,
+  });
+}
+
+/**
+ * Returns current session state (for resume on page refresh).
+ *
+ * @param {string} sessionId
+ * @returns {Promise<{ session, currentQuestion }>}
+ */
+export async function getSession(sessionId) {
+  return apiFetch(`/sessions/${sessionId}`);
+}
+
+/**
+ * Marks a session as abandoned.
+ *
+ * @param {string} sessionId
+ * @returns {Promise<{ success }>}
+ */
+export async function abandonSession(sessionId) {
+  return apiFetch(`/sessions/${sessionId}/abandon`, { method: 'PATCH' });
+}
+
+// ─── Admin ────────────────────────────────────────────────────────────────────
+
+/**
+ * Fetches paginated session list (admin only).
+ *
+ * @param {number} page - 1-based page number
+ * @returns {Promise<{ sessions, pagination }>}
+ */
+export async function adminListSessions(page = 1) {
+  return apiFetch(`/admin/sessions?page=${page}`);
+}
+
+/**
+ * Fetches session detail with all responses (admin only).
+ *
+ * @param {string} sessionId
+ * @returns {Promise<{ session, responses }>}
+ */
+export async function adminGetSession(sessionId) {
+  return apiFetch(`/admin/sessions/${sessionId}`);
+}
+
+/**
+ * Triggers a CSV download of all completed sessions (admin only).
+ * Returns void — triggers browser file download directly.
+ */
+export async function adminExportCsv() {
+  const token = localStorage.getItem('samta_token');
+  const res = await fetch(`${BASE_URL}/admin/export`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error('Export failed');
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'samta-export.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+

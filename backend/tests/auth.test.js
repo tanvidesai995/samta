@@ -24,12 +24,14 @@ const jwt = require('jsonwebtoken');
 // ─── Mock Prisma ──────────────────────────────────────────────────────────────
 // We mock @prisma/client to avoid needing a real DB in tests.
 jest.mock('@prisma/client', () => {
+  const bcrypt = require('bcryptjs');
   const mockUser = {
     id: 'test-uuid-1234',
     uid: 'SAMTA-TEST',
     name: 'Test User',
-    passwordHash: null, // Will be set dynamically in tests
+    passwordHash: bcrypt.hashSync('password123', 12),
     createdAt: new Date('2024-01-01'),
+    role: 'user',
   };
 
   return {
@@ -53,25 +55,7 @@ jest.mock('@prisma/client', () => {
   };
 });
 
-// Set the mock user's password hash after bcrypt is available
-beforeAll(async () => {
-  const { PrismaClient } = require('@prisma/client');
-  const mockPrisma = new PrismaClient();
-  const hash = await bcrypt.hash('password123', 12);
-  // Update the findUnique mock to return user with correct hash
-  mockPrisma.user.findUnique.mockImplementation(({ where }) => {
-    if (where.uid === 'SAMTA-TEST') {
-      return Promise.resolve({
-        id: 'test-uuid-1234',
-        uid: 'SAMTA-TEST',
-        name: 'Test User',
-        passwordHash: hash,
-        createdAt: new Date('2024-01-01'),
-      });
-    }
-    return Promise.resolve(null);
-  });
-});
+// No beforeAll needed — user hash is set statically during mock initialization
 
 const app = require('../src/app');
 

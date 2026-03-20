@@ -14,4 +14,5 @@ process.env.JWT_SECRET = 'test_jwt_secret_for_unit_tests_only';
 process.env.JWT_EXPIRES_IN = '1h';
 process.env.SARVAM_TTS_API_KEY = 'test_tts_key';
 process.env.SARVAM_STT_API_KEY = 'test_stt_key';
+process.env.SARVAM_CHAT_API_KEY = 'test_chat_key';
 process.env.PORT = '5001';

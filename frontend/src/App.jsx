@@ -15,6 +15,9 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { LoginPage } from './pages/LoginPage';
 import { LanguageSelectionPage } from './pages/LanguageSelectionPage';
+import { AssessmentPage } from './pages/AssessmentPage';
+import { CompletePage } from './pages/CompletePage';
+import { AdminPage } from './pages/AdminPage';
 
 /**
  * Smart root redirect — sends authenticated users to language-select,
@@ -28,31 +31,6 @@ function RootRedirect() {
   return isAuthenticated
     ? <Navigate to="/language-select" replace />
     : <Navigate to="/login" replace />;
-}
-
-/**
- * Assessment placeholder — Milestone 2 will replace this with the full flow.
- */
-function AssessmentPlaceholder() {
-  const { language, user, logout } = useAuth();
-  return (
-    <div style={{
-      minHeight: '100vh',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontFamily: 'system-ui, sans-serif',
-      gap: '12px',
-    }}>
-      <h2>Assessment — Coming in Milestone 2</h2>
-      <p>User: {user?.name} ({user?.uid})</p>
-      <p>Language: {language}</p>
-      <button onClick={logout} style={{ padding: '8px 16px', cursor: 'pointer' }}>
-        Logout
-      </button>
-    </div>
-  );
 }
 
 function AppRoutes() {
@@ -74,7 +52,23 @@ function AppRoutes() {
         path="/assessment"
         element={
           <ProtectedRoute>
-            <AssessmentPlaceholder />
+            <AssessmentPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/complete"
+        element={
+          <ProtectedRoute>
+            <CompletePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute>
+            <AdminPage />
           </ProtectedRoute>
         }
       />

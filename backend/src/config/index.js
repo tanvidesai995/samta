@@ -13,6 +13,7 @@ const REQUIRED_VARS = [
   'JWT_SECRET',
   'SARVAM_TTS_API_KEY',
   'SARVAM_STT_API_KEY',
+  'SARVAM_CHAT_API_KEY',
 ];
 
 // Validate on load — only in non-test environments to allow mocked .env in tests
@@ -73,6 +74,13 @@ const config = {
       inputAudioCodec: 'wav',
       highVadSensitivity: true,
       vadSignals: true,
+    },
+
+    // Chat (Sarvam-M) configuration — for Tier 3 clarification
+    chat: {
+      chatApiKey: process.env.SARVAM_CHAT_API_KEY,
+      chatRestUrl: 'https://api.sarvam.ai/v1/chat/completions',
+      chatModel: 'sarvam-m',
     },
   },
 };

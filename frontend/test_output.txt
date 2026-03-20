@@ -1,0 +1,2750 @@
+
+> samta-frontend@1.0.0 test
+> vitest run
+
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mC:/samta/frontend[39m
+
+[90mstderr[2m | tests/useAssessmentSession.test.jsx[2m > [22m[2museAssessmentSession — initial state[2m > [22m[2mstarts with correct default values[22m[39m
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ [32m✓[39m tests/AudioRecorder.test.jsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 228[2mms[22m[39m
+ [32m✓[39m tests/AuthContext.test.jsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 238[2mms[22m[39m
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mrenders the login form by default[22m[39m
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/AssessmentPage.test.jsx[2m > [22m[2mAssessmentPage — progress bar[2m > [22m[2mrenders progress bar element[22m[39m
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+ [32m✓[39m tests/AssessmentPage.test.jsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 232[2mms[22m[39m
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mcalls login with uppercase UID and password on submit[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mnavigates to /language-select after successful login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mLogin mode (default)[2m > [22m[2mshows error message on failed login[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mcalls register with name and password[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+[90mstderr[2m | tests/LoginPage.test.jsx[2m > [22m[2mLoginPage[2m > [22m[2mRegister mode[2m > [22m[2mshows UID acknowledgement screen after successful registration[22m[39m
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+Warning: An update to LoginPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at LoginPage (C:\samta\frontend\src\pages\LoginPage.jsx:14:49)
+    at Router (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1207:17)
+    at MemoryRouter (C:\samta\frontend\node_modules\react-router\dist\umd\react-router.development.js:1101:7)
+
+ [32m✓[39m tests/LoginPage.test.jsx [2m ([22m[2m7 tests[22m[2m)[22m[33m 1806[2mms[22m[39m
+ [33m❯[39m tests/useAssessmentSession.test.jsx [2m ([22m[2m5 tests[22m [2m|[22m [31m4 failed[39m[2m)[22m[33m 5062[2mms[22m[39m
+[31m   [33m❯[31m tests/useAssessmentSession.test.jsx[2m > [22museAssessmentSession — startSession[2m > [22mcalls createSession API with the correct language[39m
+[31m     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[31m   [33m❯[31m tests/useAssessmentSession.test.jsx[2m > [22museAssessmentSession — startSession[2m > [22msets sessionId after API responds[39m
+[31m     → Cannot read properties of null (reading 'startSession')[39m
+[31m   [33m❯[31m tests/useAssessmentSession.test.jsx[2m > [22museAssessmentSession — startSession[2m > [22msets error state when createSession throws[39m
+[31m     → Cannot read properties of null (reading 'startSession')[39m
+[31m   [33m❯[31m tests/useAssessmentSession.test.jsx[2m > [22museAssessmentSession — isComplete[2m > [22misComplete becomes true when API returns isComplete: true[39m
+[31m     → Cannot read properties of null (reading 'isComplete')[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/useAssessmentSession.test.jsx[2m > [22museAssessmentSession — startSession[2m > [22mcalls createSession API with the correct language
+[31m[1mError[22m: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/useAssessmentSession.test.jsx[2m > [22museAssessmentSession — startSession[2m > [22msets sessionId after API responds
+[31m[1mTypeError[22m: Cannot read properties of null (reading 'startSession')[39m
+[36m [2m❯[22m tests/useAssessmentSession.test.jsx:[2m93:28[22m[39m
+    [90m 91| [39m
+    [90m 92| [39m    [35mawait[39m [34mact[39m([35masync[39m () [33m=>[39m {
+    [90m 93| [39m      [35mawait[39m result[33m.[39mcurrent[33m.[39m[34mstartSession[39m()[33m;[39m
+    [90m   | [39m                           [31m^[39m
+    [90m 94| [39m    })[33m;[39m
+    [90m 95| [39m
+[90m [2m❯[22m node_modules/@testing-library/react/dist/act-compat.js:[2m48:24[22m[39m
+[90m [2m❯[22m act node_modules/react/cjs/react.development.js:[2m2512:16[22m[39m
+[90m [2m❯[22m Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:[2m47:25[22m[39m
+[90m [2m❯[22m tests/useAssessmentSession.test.jsx:[2m92:11[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/useAssessmentSession.test.jsx[2m > [22museAssessmentSession — startSession[2m > [22msets error state when createSession throws
+[31m[1mTypeError[22m: Cannot read properties of null (reading 'startSession')[39m
+[36m [2m❯[22m tests/useAssessmentSession.test.jsx:[2m105:28[22m[39m
+    [90m103| [39m
+    [90m104| [39m    [35mawait[39m [34mact[39m([35masync[39m () [33m=>[39m {
+    [90m105| [39m      [35mawait[39m result[33m.[39mcurrent[33m.[39m[34mstartSession[39m()[33m;[39m
+    [90m   | [39m                           [31m^[39m
+    [90m106| [39m    })[33m;[39m
+    [90m107| [39m
+[90m [2m❯[22m node_modules/@testing-library/react/dist/act-compat.js:[2m48:24[22m[39m
+[90m [2m❯[22m act node_modules/react/cjs/react.development.js:[2m2512:16[22m[39m
+[90m [2m❯[22m Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:[2m47:25[22m[39m
+[90m [2m❯[22m tests/useAssessmentSession.test.jsx:[2m104:11[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/useAssessmentSession.test.jsx[2m > [22museAssessmentSession — isComplete[2m > [22misComplete becomes true when API returns isComplete: true
+[31m[1mTypeError[22m: Cannot read properties of null (reading 'isComplete')[39m
+[36m [2m❯[22m tests/useAssessmentSession.test.jsx:[2m141:27[22m[39m
+    [90m139| [39m
+    [90m140| [39m    [90m// Can verify that the hook properly exposes isComplete = false in[39m…
+    [90m141| [39m    [34mexpect[39m(result[33m.[39mcurrent[33m.[39misComplete)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m   | [39m                          [31m^[39m
+    [90m142| [39m  })[33m;[39m
+    [90m143| [39m})[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m29 passed[39m[22m[90m (33)[39m
+[2m   Start at [22m 16:07:35
+[2m   Duration [22m 7.96s[2m (transform 545ms, setup 1.14s, collect 3.45s, tests 7.57s, environment 6.34s, prepare 1.98s)[22m
+

@@ -1,0 +1,42 @@
+version: '3.9'
+
+# Local dev only — not used in Render deployment
+# Usage: docker compose up --build
+# Health check: curl http://localhost:5000/api/health → {"status":"ok",...}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: samta
+      POSTGRES_USER: samta
+      POSTGRES_PASSWORD: samta_local
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U samta']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    ports:
+      - '5000:5000'
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://samta:samta_local@postgres:5432/samta
+      NODE_ENV: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: >
+      sh -c "npx prisma migrate deploy &&
+             node prisma/seed.js &&
+             node src/scripts/seed.admin.js &&
+             node src/index.js"
+
+volumes:
+  pgdata:

@@ -24,7 +24,12 @@ router.get('/health', (req, res) => {
 router.use('/auth', authRoutes);
 router.use('/sarvam', sarvamRoutes);
 
-// Milestone 2: /sessions routes will be added here
-// Milestone 3: /admin routes will be added here
+// Session routes (Milestone 2)
+const sessionRoutes = require('./session.routes');
+router.use('/sessions', sessionRoutes);
+
+// Admin routes (Milestone 2)
+const adminRoutes = require('./admin.routes');
+router.use('/admin', adminRoutes);
 
 module.exports = router;

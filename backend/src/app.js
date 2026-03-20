@@ -8,10 +8,37 @@
 
 const express = require('express');
 const cors = require('cors');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
 const routes = require('./routes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
+
+// ─── Security ─────────────────────────────────────────────────────────────────
+// Helmet sets sensible HTTP security headers
+app.use(helmet());
+
+// Rate limiting — 100 req/15min per IP on all /api routes
+const generalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+// Stricter limit on auth routes — 10 req/15min (brute-force protection)
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+if (process.env.NODE_ENV !== 'test') {
+  app.use('/api', generalLimiter);
+  app.use('/api/auth', authLimiter);
+}
 
 // ─── CORS ────────────────────────────────────────────────────────────────────
 // Allow requests from the React frontend in development.

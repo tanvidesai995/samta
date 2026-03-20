@@ -54,6 +54,7 @@ async function register({ name, password }) {
       id: true,
       uid: true,
       name: true,
+      role: true,
       createdAt: true,
       // passwordHash intentionally excluded from return value
     },
@@ -99,6 +100,7 @@ async function login({ uid, password }) {
     id: user.id,
     uid: user.uid,
     name: user.name,
+    role: user.role,
     createdAt: user.createdAt,
   };
 
@@ -116,9 +118,10 @@ async function login({ uid, password }) {
 function signToken(user) {
   return jwt.sign(
     {
-      sub: user.id,   // Standard JWT subject claim
+      sub: user.id,    // Standard JWT subject claim
       uid: user.uid,
       name: user.name,
+      role: user.role, // Role required by requireAdmin middleware
     },
     config.jwt.secret,
     { expiresIn: config.jwt.expiresIn }

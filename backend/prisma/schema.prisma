@@ -20,6 +20,7 @@ model User {
   name         String
   passwordHash String    // bcrypt hash — never store plaintext
   createdAt    DateTime  @default(now())
+  role         String    @default("user") // 'user' | 'admin'
 
   sessions Session[]
 }
@@ -29,14 +30,15 @@ model User {
 // Language can switch mid-assessment; language field tracks the CURRENT language.
 // totalScore is null until the session is COMPLETED and scoring is calculated (Milestone 3).
 model Session {
-  id          String        @id @default(uuid())
-  userId      String
-  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  language    String        // 'en' | 'hi' — active language at any point in the session
-  status      SessionStatus @default(IN_PROGRESS)
-  startedAt   DateTime      @default(now())
-  completedAt DateTime?     // Set when status transitions to COMPLETED
-  totalScore  Int?          // PSS-10 score (0–40); populated in Milestone 3
+  id                   String        @id @default(uuid())
+  userId               String
+  user                 User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  language             String        // 'en' | 'hi' — active language at any point in the session
+  status               SessionStatus @default(IN_PROGRESS)
+  startedAt            DateTime      @default(now())
+  completedAt          DateTime?     // Set when status transitions to COMPLETED
+  totalScore           Int?          // PSS-10 score (0–40); populated on session completion
+  currentQuestionIndex Int           @default(0) // 0-based index of the next question to ask
 
   responses Response[]
 }
@@ -68,16 +70,19 @@ model Question {
 // rawScore: numeric value (0–4) extracted from transcription (Milestone 2).
 // language: language active at the time this response was recorded.
 model Response {
-  id            String   @id @default(uuid())
-  sessionId     String
-  session       Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
-  questionId    String
-  question      Question @relation(fields: [questionId], references: [id])
-  audioUrl      String?  // Populated after audio is uploaded/stored
-  transcription String?  // Populated after Sarvam STT processes the audio
-  rawScore      Int?     // 0–4; populated after answer mapping (Milestone 2)
-  language      String   // Language active when this response was captured
-  createdAt     DateTime @default(now())
+  id                String   @id @default(uuid())
+  sessionId         String
+  session           Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  questionId        String
+  question          Question @relation(fields: [questionId], references: [id])
+  audioUrl          String?  // Populated after audio is uploaded/stored
+  transcription     String?  // Populated after Sarvam STT processes the audio
+  rawScore          Int?     // 0–4; populated after answer mapping
+  language          String   // Language active when this response was captured
+  createdAt         DateTime @default(now())
+  retryCount        Int      @default(0)   // Number of retries for this question
+  clarificationUsed Boolean  @default(false) // True if LLM clarification was triggered
+  turnType          String?  // 'answer' | 'clarification' | 'retry'
 
   @@unique([sessionId, questionId]) // One response per question per session
 }

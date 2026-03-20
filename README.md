@@ -1,184 +1,116 @@
-# Samta — Voice-Enabled Psychometric Assessment Platform (PoC)
+# SAMTA
 
-A voice-first platform for administering the PSS-10 (Perceived Stress Scale) assessment in English and Hindi using Sarvam AI's TTS and STT APIs.
-
----
-
-## Project Structure
-
-```
-samta/
-├── backend/         Node.js + Express + Prisma + PostgreSQL
-└── frontend/        React + Vite
-```
-
----
+**Stress Assessment & Multilingual Turn Analysis** — a voice-enabled PSS-10 psychometric assessment platform delivering a fully automated, bilingual (EN/HI) assessment via conversational voice interaction.
 
 ## Tech Stack
 
-| Layer      | Technology                          |
-|------------|-------------------------------------|
-| Frontend   | React.js, Vite, React Router v6     |
-| Backend    | Node.js, Express.js                 |
-| ORM        | Prisma                              |
-| Database   | PostgreSQL                          |
-| Auth       | JWT + bcrypt                        |
-| Voice      | Sarvam AI (TTS: bulbul:v3, STT: saaras:v3) |
-| Testing    | Jest + Supertest (BE), Vitest + RTL (FE) |
-
----
-
-## Milestones
-
-- **Milestone 1 (current)** — Foundation & Core Infrastructure
-- Milestone 2 — Voice Engine & Full Assessment Flow
-- Milestone 3 — Admin Panel, Export, Hardening & Deployment
-
----
+| Layer | Technology |
+|---|---|
+| Backend | Node.js 20, Express 4, Prisma 5, PostgreSQL 16 |
+| Frontend | React 18, Vite, React Router 6 |
+| Speech-to-Text | Sarvam saaras:v3 (WebSocket) |
+| Text-to-Speech | Sarvam bulbul:v3 (WebSocket) |
+| LLM (Tier 3) | Sarvam-M chat completions (REST) |
+| Security | Helmet, express-rate-limit |
+| Containerisation | Docker, Docker Compose (local dev only) |
+| Deployment | Render.com (backend: Web Service, frontend: Static Site) |
 
 ## Prerequisites
 
-- Node.js >= 18
-- PostgreSQL >= 14
-- A Sarvam AI account with API keys ([dashboard.sarvam.ai](https://dashboard.sarvam.ai))
+- Node.js 20+
+- PostgreSQL 16 (or Docker)
+- Sarvam AI API keys (TTS, STT, Chat)
 
----
-
-## Getting Started
-
-### 1. Clone & Install
+## Local Setup
 
 ```bash
-# Install backend dependencies
+# 1. Clone and install dependencies
+git clone <repo-url>
+cd samta
+
+cd backend && npm install
+cd ../frontend && npm install
+
+# 2. Configure environment
+cp backend/.env.example backend/.env
+# Fill in the values below in backend/.env
+
+# 3. Run migrations and seed
 cd backend
-npm install
+npx prisma migrate dev
+npm run seed         # Seeds PSS-10 questions
+npm run seed:admin   # Creates default admin user
 
-# Install frontend dependencies
-cd ../frontend
-npm install
+# 4. Start dev servers (two terminals)
+cd backend && npm run dev      # http://localhost:5000
+cd frontend && npm run dev     # http://localhost:5173
 ```
 
-### 2. Environment Variables
+## Environment Variables
 
-Copy the example env files and fill in your values:
-
-```bash
-# Root level
-cp .env.example .env
-
-# Backend
-cd backend && cp .env.example .env
-```
-
-See `.env.example` files for all required variables.
-
-### 3. Database Setup
-
-```bash
-cd backend
-
-# Run migrations
-npx prisma migrate dev --name init
-
-# Seed PSS-10 questions
-npm run seed
-```
-
-### 4. Run in Development
-
-```bash
-# Terminal 1 — Backend (port 5000)
-cd backend && npm run dev
-
-# Terminal 2 — Frontend (port 5173)
-cd frontend && npm run dev
-```
-
----
-
-## Authentication
-
-Users are identified by a system-generated **UID** in the format `SAMTA-XXXX` (e.g. `SAMTA-4F2X`).
-
-- **Register**: `POST /api/auth/register` — provide `name` + `password`, receive `uid`
-- **Login**: `POST /api/auth/login` — provide `uid` + `password`, receive JWT
-- All protected routes require `Authorization: Bearer <token>` header
-
----
-
-## Database Schema
-
-| Model    | Key Fields                                                         |
-|----------|--------------------------------------------------------------------|
-| User     | id, uid, name, passwordHash, createdAt                            |
-| Session  | id, userId, language, status, startedAt, completedAt, totalScore  |
-| Question | id, orderIndex, textEn, textHi, isReversed                        |
-| Response | id, sessionId, questionId, audioUrl, transcription, rawScore      |
-
----
-
-## Sarvam AI Integration
-
-Service wrappers live in `backend/src/services/sarvam.service.js`.
-
-| Service | Model      | WebSocket |
-|---------|------------|-----------|
-| TTS     | bulbul:v3  | Streaming WebSocket — send config + text, receive audio chunks |
-| STT     | saaras:v3  | Streaming WebSocket — send WAV audio, receive transcript |
-
-**Supported audio formats (STT):** WAV, PCM (pcm_s16le, pcm_l16, pcm_raw)  
-**TTS voices:** `shubh` (English), `meera` (Hindi)
-
-> ⚠️ MediaRecorder captures `audio/wav` via the `useMediaRecorder` hook (16kHz). Ensure browser compatibility is tested before Milestone 2 integration.
-
----
+| Variable | Description | Example |
+|---|---|---|
+| `DATABASE_URL` | PostgreSQL connection string | `postgresql://user:pass@localhost:5432/samta` |
+| `JWT_SECRET` | JWT signing secret (≥32 chars) | `your_long_random_secret` |
+| `JWT_EXPIRES_IN` | JWT expiry duration | `7d` |
+| `SARVAM_TTS_API_KEY` | Sarvam bulbul:v3 TTS key | `sk-...` |
+| `SARVAM_STT_API_KEY` | Sarvam saaras:v3 STT key | `sk-...` |
+| `SARVAM_CHAT_API_KEY` | Sarvam-M chat key | `sk-...` |
+| `PORT` | Backend port | `5000` |
+| `ALLOWED_ORIGIN` | CORS allowed origin (production) | `https://samta.yourdomain.com` |
+| `VITE_API_BASE_URL` | Backend URL (frontend env var) | `https://samta-api.onrender.com/api` |
 
 ## Running Tests
 
 ```bash
-# Backend tests
+# Backend
 cd backend && npm test
 
-# Frontend tests
+# Frontend
 cd frontend && npm test
 ```
 
----
+## Docker Compose (Local Dev)
 
-## Environment Variables Reference
+```bash
+# From project root
+docker compose up --build
 
-### Backend (`backend/.env`)
-
-```
-DATABASE_URL=postgresql://user:password@localhost:5432/samta
-JWT_SECRET=your_jwt_secret_here
-JWT_EXPIRES_IN=7d
-SARVAM_TTS_API_KEY=your_sarvam_tts_key
-SARVAM_STT_API_KEY=your_sarvam_stt_key
-PORT=5000
-NODE_ENV=development
+# Verify backend is healthy
+curl http://localhost:5000/api/health
+# → {"status":"ok","timestamp":"...","service":"samta-backend"}
 ```
 
-### Frontend (`frontend/.env`)
+> **Note:** Docker Compose is for local development only. Render deployment does not use it.
 
-```
-VITE_API_BASE_URL=http://localhost:5000/api
-```
+## Render Deployment
 
----
+1. **Create Render PostgreSQL** → copy `DATABASE_URL`
+2. **Create Render Web Service** for backend:
+   - Build: `npm install && npx prisma generate`
+   - Start: `npx prisma migrate deploy && npm run seed && npm run seed:admin && npm start`
+   - Set all env vars from the table above
+3. **Create Render Static Site** for frontend:
+   - Build: `npm run build`
+   - Publish dir: `dist`
+   - Set `VITE_API_BASE_URL` to backend service URL (e.g. `https://samta-api.onrender.com/api`)
 
-## Folder Conventions
+## Admin Panel
 
-- `src/services/` — external API integrations (Sarvam, etc.)
-- `src/controllers/` — request/response handling
-- `src/middleware/` — Express middleware (auth, error handling)
-- `src/utils/` — pure utility functions
-- `tests/` — all test files mirroring `src/` structure
+Default admin credentials (change after first login):
+- **UID:** `SAMTA-ADMIN`
+- **Password:** `changeme123`
 
----
+Navigate to `/admin` after logging in.
 
-## Notes for Future Milestones
+## Architecture
 
-- Milestone 2 will implement full streaming TTS playback during question delivery and live STT transcription of participant responses.
-- Language can be switched mid-assessment; the active `language` field on the current `Session` will be updated and the Sarvam service layer will re-configure accordingly.
-- PSS-10 reverse scoring logic (items 4, 5, 7, 8) is seeded via `isReversed` flag — scoring engine to be implemented in Milestone 3.
+See [`docs/architecture.md`](./docs/architecture.md) for the full turn loop diagram and scoring logic.
+
+### 3-Tier Orchestrator (summary)
+
+| Tier | Trigger | Cost |
+|---|---|---|
+| **1** Keyword match | Score extracted from transcript | ₹0 |
+| **2** No match (retry < 2) | Prompt user to repeat | ₹0 |
+| **3** Clarification / retry ≥ 2 | Sarvam-M explains question | ₹0 |

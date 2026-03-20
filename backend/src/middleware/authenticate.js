@@ -43,6 +43,7 @@ function authenticate(req, res, next) {
       id: decoded.sub,
       uid: decoded.uid,
       name: decoded.name,
+      role: decoded.role,
     };
 
     next();

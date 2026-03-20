@@ -1,0 +1,274 @@
+
+> samta-backend@1.0.0 test
+> jest --runInBand --forceExit --forceExit
+
+● Validation Warning:
+
+  Unknown option "setupFilesAfterFramework" with value ["./tests/setup.js"] was found.
+  This is probably a typing mistake. Fixing it will remove this message.
+
+  Configuration Documentation:
+  https://jestjs.io/docs/configuration
+
+● Validation Warning:
+
+  Unknown option "setupFilesAfterFramework" with value ["./tests/setup.js"] was found.
+  This is probably a typing mistake. Fixing it will remove this message.
+
+  Configuration Documentation:
+  https://jestjs.io/docs/configuration
+
+FAIL tests/session.test.js
+  ● POST /api/sessions/:id/turn › 10th answer: isComplete true, totalScore returned
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    [0m [90m 236 |[39m
+     [90m 237 |[39m     expect(res[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 238 |[39m     expect(res[33m.[39mbody[33m.[39misComplete)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m     |[39m                                 [31m[1m^[22m[39m
+     [90m 239 |[39m     expect(res[33m.[39mbody[33m.[39mtotalScore)[33m.[39mtoBeDefined()[33m;[39m
+     [90m 240 |[39m     expect(res[33m.[39mbody[33m.[39mquestionIndex)[33m.[39mtoBe([35m10[39m)[33m;[39m
+     [90m 241 |[39m   })[33m;[39m[0m
+
+      at Object.toBe (tests/session.test.js:238:33)
+
+FAIL tests/auth.test.js
+  ● Console
+
+    console.error
+      [Error] Illegal arguments: string, object { stack: undefined, path: '/api/auth/login', method: 'POST' }
+
+    [0m [90m 18 |[39m [36mfunction[39m errorHandler(err[33m,[39m req[33m,[39m res[33m,[39m next) {
+     [90m 19 |[39m   [90m// Log full error details server-side[39m
+    [31m[1m>[22m[39m[90m 20 |[39m   console[33m.[39merror([32m`[Error] ${err.message}`[39m[33m,[39m {
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 21 |[39m     stack[33m:[39m config[33m.[39mnodeEnv [33m===[39m [32m'development'[39m [33m?[39m err[33m.[39mstack [33m:[39m undefined[33m,[39m
+     [90m 22 |[39m     path[33m:[39m req[33m.[39mpath[33m,[39m
+     [90m 23 |[39m     method[33m:[39m req[33m.[39mmethod[33m,[39m[0m
+
+      at error (src/middleware/errorHandler.js:20:11)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at node_modules/express/lib/router/index.js:646:15
+      at next (node_modules/express/lib/router/index.js:265:14)
+      at node_modules/express/lib/router/index.js:646:15
+      at next (node_modules/express/lib/router/index.js:265:14)
+      at next (node_modules/express/lib/router/route.js:141:14)
+      at next (src/controllers/auth.controller.js:77:5)
+
+    console.error
+      [Error] Invalid UID or password { stack: undefined, path: '/api/auth/login', method: 'POST' }
+
+    [0m [90m 18 |[39m [36mfunction[39m errorHandler(err[33m,[39m req[33m,[39m res[33m,[39m next) {
+     [90m 19 |[39m   [90m// Log full error details server-side[39m
+    [31m[1m>[22m[39m[90m 20 |[39m   console[33m.[39merror([32m`[Error] ${err.message}`[39m[33m,[39m {
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 21 |[39m     stack[33m:[39m config[33m.[39mnodeEnv [33m===[39m [32m'development'[39m [33m?[39m err[33m.[39mstack [33m:[39m undefined[33m,[39m
+     [90m 22 |[39m     path[33m:[39m req[33m.[39mpath[33m,[39m
+     [90m 23 |[39m     method[33m:[39m req[33m.[39mmethod[33m,[39m[0m
+
+      at error (src/middleware/errorHandler.js:20:11)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at node_modules/express/lib/router/index.js:646:15
+      at next (node_modules/express/lib/router/index.js:265:14)
+      at node_modules/express/lib/router/index.js:646:15
+      at next (node_modules/express/lib/router/index.js:265:14)
+      at next (node_modules/express/lib/router/route.js:141:14)
+      at next (src/controllers/auth.controller.js:77:5)
+
+    console.error
+      [Error] Illegal arguments: string, object { stack: undefined, path: '/api/auth/login', method: 'POST' }
+
+    [0m [90m 18 |[39m [36mfunction[39m errorHandler(err[33m,[39m req[33m,[39m res[33m,[39m next) {
+     [90m 19 |[39m   [90m// Log full error details server-side[39m
+    [31m[1m>[22m[39m[90m 20 |[39m   console[33m.[39merror([32m`[Error] ${err.message}`[39m[33m,[39m {
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 21 |[39m     stack[33m:[39m config[33m.[39mnodeEnv [33m===[39m [32m'development'[39m [33m?[39m err[33m.[39mstack [33m:[39m undefined[33m,[39m
+     [90m 22 |[39m     path[33m:[39m req[33m.[39mpath[33m,[39m
+     [90m 23 |[39m     method[33m:[39m req[33m.[39mmethod[33m,[39m[0m
+
+      at error (src/middleware/errorHandler.js:20:11)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at node_modules/express/lib/router/index.js:646:15
+      at next (node_modules/express/lib/router/index.js:265:14)
+      at node_modules/express/lib/router/index.js:646:15
+      at next (node_modules/express/lib/router/index.js:265:14)
+      at next (node_modules/express/lib/router/route.js:141:14)
+      at next (src/controllers/auth.controller.js:77:5)
+
+  ● POST /api/auth/login › should login successfully with valid UID and password
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+    [0m [90m 133 |[39m     })[33m;[39m
+     [90m 134 |[39m
+    [31m[1m>[22m[39m[90m 135 |[39m     expect(res[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m     |[39m                        [31m[1m^[22m[39m
+     [90m 136 |[39m     expect(res[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 137 |[39m     expect(res[33m.[39mbody[33m.[39mtoken)[33m.[39mtoBeDefined()[33m;[39m
+     [90m 138 |[39m     expect(res[33m.[39mbody[33m.[39muid)[33m.[39mtoBe([32m'SAMTA-TEST'[39m)[33m;[39m[0m
+
+      at Object.toBe (tests/auth.test.js:135:24)
+
+  ● POST /api/auth/login › should return 401 for wrong password
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 500
+
+    [0m [90m 156 |[39m     })[33m;[39m
+     [90m 157 |[39m
+    [31m[1m>[22m[39m[90m 158 |[39m     expect(res[33m.[39mstatus)[33m.[39mtoBe([35m401[39m)[33m;[39m
+     [90m     |[39m                        [31m[1m^[22m[39m
+     [90m 159 |[39m     expect(res[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 160 |[39m   })[33m;[39m
+     [90m 161 |[39m[0m
+
+      at Object.toBe (tests/auth.test.js:158:24)
+
+  ● GET /api/auth/me › should return 401 without token
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 429
+
+    [0m [90m 205 |[39m     [36mconst[39m res [33m=[39m [36mawait[39m request(app)[33m.[39m[36mget[39m([32m'/api/auth/me'[39m)[33m;[39m
+     [90m 206 |[39m
+    [31m[1m>[22m[39m[90m 207 |[39m     expect(res[33m.[39mstatus)[33m.[39mtoBe([35m401[39m)[33m;[39m
+     [90m     |[39m                        [31m[1m^[22m[39m
+     [90m 208 |[39m     expect(res[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 209 |[39m   })[33m;[39m
+     [90m 210 |[39m[0m
+
+      at Object.toBe (tests/auth.test.js:207:24)
+
+  ● GET /api/auth/me › should return 401 with malformed token
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 429
+
+    [0m [90m 214 |[39m       [33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m [32m'Bearer this.is.invalid'[39m)[33m;[39m
+     [90m 215 |[39m
+    [31m[1m>[22m[39m[90m 216 |[39m     expect(res[33m.[39mstatus)[33m.[39mtoBe([35m401[39m)[33m;[39m
+     [90m     |[39m                        [31m[1m^[22m[39m
+     [90m 217 |[39m     expect(res[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 218 |[39m   })[33m;[39m
+     [90m 219 |[39m[0m
+
+      at Object.toBe (tests/auth.test.js:216:24)
+
+  ● GET /api/auth/me › should return 401 with expired token
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 429
+
+    [0m [90m 229 |[39m       [33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer ${expiredToken}`[39m)[33m;[39m
+     [90m 230 |[39m
+    [31m[1m>[22m[39m[90m 231 |[39m     expect(res[33m.[39mstatus)[33m.[39mtoBe([35m401[39m)[33m;[39m
+     [90m     |[39m                        [31m[1m^[22m[39m
+     [90m 232 |[39m     expect(res[33m.[39mbody[33m.[39mmessage)[33m.[39mtoContain([32m'expired'[39m)[33m;[39m
+     [90m 233 |[39m   })[33m;[39m
+     [90m 234 |[39m })[33m;[39m[0m
+
+      at Object.toBe (tests/auth.test.js:231:24)
+
+FAIL tests/scoring.test.js
+  ● mapTranscriptToScore — English › should return null for unrecognised input
+
+    expect(received).toBeNull()
+
+    Received: 0
+
+    [0m [90m 60 |[39m
+     [90m 61 |[39m   it([32m'should return null for unrecognised input'[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 62 |[39m     expect(mapTranscriptToScore([32m'umm I dont know'[39m[33m,[39m [32m'en'[39m))[33m.[39mtoBeNull()[33m;[39m
+     [90m    |[39m                                                           [31m[1m^[22m[39m
+     [90m 63 |[39m   })[33m;[39m
+     [90m 64 |[39m
+     [90m 65 |[39m   it([32m'should return null for empty string'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBeNull (tests/scoring.test.js:62:59)
+
+  ● mapTranscriptToScore — Hindi › should return null for unrecognised Hindi input
+
+    expect(received).toBeNull()
+
+    Received: 0
+
+    [0m [90m  96 |[39m
+     [90m  97 |[39m   it([32m'should return null for unrecognised Hindi input'[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m  98 |[39m     expect(mapTranscriptToScore([32m'pata nahi'[39m[33m,[39m [32m'hi'[39m))[33m.[39mtoBeNull()[33m;[39m
+     [90m     |[39m                                                     [31m[1m^[22m[39m
+     [90m  99 |[39m   })[33m;[39m
+     [90m 100 |[39m })[33m;[39m
+     [90m 101 |[39m[0m
+
+      at Object.toBeNull (tests/scoring.test.js:98:53)
+
+FAIL tests/orchestrator.test.js
+  ● Tier 3 — retryCount >= 2 › calls LLM when retryCount=2 and no keyword match
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 1
+
+    [0m [90m 138 |[39m     })[33m;[39m
+     [90m 139 |[39m
+    [31m[1m>[22m[39m[90m 140 |[39m     expect(result[33m.[39mtier)[33m.[39mtoBe([35m3[39m)[33m;[39m
+     [90m     |[39m                         [31m[1m^[22m[39m
+     [90m 141 |[39m     expect(result[33m.[39mscore)[33m.[39mtoBeNull()[33m;[39m
+     [90m 142 |[39m     expect(result[33m.[39misScored)[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 143 |[39m     expect(result[33m.[39mresponseText)[33m.[39mtoBe([32m'Let me explain the question for you...'[39m)[33m;[39m[0m
+
+      at Object.toBe (tests/orchestrator.test.js:140:25)
+
+PASS tests/admin.test.js
+PASS tests/sarvam.test.js
+PASS tests/schema.test.js
+
+Test Suites: 4 failed, 3 passed, 7 total
+Tests:       9 failed, 102 passed, 111 total
+Snapshots:   0 total
+Time:        2.373 s, estimated 3 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
