@@ -3,6 +3,9 @@ FROM node:20-alpine
 # Create non-root user for security
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
+# Install openssl (required for Prisma engines on Alpine)
+RUN apk add --no-cache openssl
+
 WORKDIR /app
 
 # Install dependencies first (layer cache)
