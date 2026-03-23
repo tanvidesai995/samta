@@ -2,16 +2,12 @@
  * tests/orchestrator.test.js
  *
  * Unit tests for orchestrator.service.js.
- * Mocks sarvam-chat.service.js to avoid real LLM calls.
+ * LLM (sarvam-chat.service) removed — Tier 3 is now a static scale reminder.
  */
 
 require('./setup');
 
-// Mock the LLM service — must be done before requiring orchestrator
-jest.mock('../src/services/sarvam-chat.service');
-const { chat } = require('../src/services/sarvam-chat.service');
-
-const { classifyTurn } = require('../src/services/orchestrator.service');
+const { classifyTurn, RETRY_PROMPTS, SCALE_REMINDER } = require('../src/services/orchestrator.service');
 const { ACK_POOL } = require('../src/services/scoring.service');
 
 const MOCK_QUESTION_EN = {
@@ -26,15 +22,11 @@ const MOCK_QUESTION_EN_REVERSED = {
   isReversed: true,
 };
 
-beforeEach(() => {
-  jest.clearAllMocks();
-});
-
 // ─── Tier 1 ───────────────────────────────────────────────────────────────────
 
 describe('Tier 1 — clear keyword match', () => {
-  it('returns Tier 1 for "sometimes" with no LLM call', async () => {
-    const result = await classifyTurn({
+  it('returns Tier 1 for "sometimes"', () => {
+    const result = classifyTurn({
       transcript: 'sometimes',
       language: 'en',
       question: MOCK_QUESTION_EN,
@@ -45,11 +37,23 @@ describe('Tier 1 — clear keyword match', () => {
     expect(result.score).toBe(2);
     expect(result.isScored).toBe(true);
     expect(ACK_POOL.en).toContain(result.responseText);
-    expect(chat).not.toHaveBeenCalled();
   });
 
-  it('returns Tier 1 for "never" in EN', async () => {
-    const result = await classifyTurn({
+  it('returns Tier 1 for digit "2"', () => {
+    const result = classifyTurn({
+      transcript: '2',
+      language: 'en',
+      question: MOCK_QUESTION_EN,
+      retryCount: 0,
+    });
+
+    expect(result.tier).toBe(1);
+    expect(result.score).toBe(2);
+    expect(result.isScored).toBe(true);
+  });
+
+  it('returns Tier 1 for "never" → score 0', () => {
+    const result = classifyTurn({
       transcript: 'never',
       language: 'en',
       question: MOCK_QUESTION_EN,
@@ -59,11 +63,23 @@ describe('Tier 1 — clear keyword match', () => {
     expect(result.tier).toBe(1);
     expect(result.score).toBe(0);
     expect(result.isScored).toBe(true);
-    expect(chat).not.toHaveBeenCalled();
   });
 
-  it('returns Tier 1 for "always" in EN', async () => {
-    const result = await classifyTurn({
+  it('returns Tier 1 for digit "0" → score 0', () => {
+    const result = classifyTurn({
+      transcript: '0',
+      language: 'en',
+      question: MOCK_QUESTION_EN,
+      retryCount: 0,
+    });
+
+    expect(result.tier).toBe(1);
+    expect(result.score).toBe(0);
+    expect(result.isScored).toBe(true);
+  });
+
+  it('returns Tier 1 for "always" → score 4', () => {
+    const result = classifyTurn({
       transcript: 'always',
       language: 'en',
       question: MOCK_QUESTION_EN,
@@ -73,12 +89,23 @@ describe('Tier 1 — clear keyword match', () => {
     expect(result.tier).toBe(1);
     expect(result.score).toBe(4);
     expect(result.isScored).toBe(true);
-    expect(chat).not.toHaveBeenCalled();
   });
 
-  it('raw score is returned as-is from classifyTurn (caller applies reverse scoring)', async () => {
-    // classifyTurn returns the raw score — session controller applies applyReverseScore
-    const result = await classifyTurn({
+  it('returns Tier 1 for digit "4" → score 4', () => {
+    const result = classifyTurn({
+      transcript: '4',
+      language: 'en',
+      question: MOCK_QUESTION_EN,
+      retryCount: 0,
+    });
+
+    expect(result.tier).toBe(1);
+    expect(result.score).toBe(4);
+    expect(result.isScored).toBe(true);
+  });
+
+  it('raw score is returned as-is (caller applies reverse scoring)', () => {
+    const result = classifyTurn({
       transcript: 'never',
       language: 'en',
       question: MOCK_QUESTION_EN_REVERSED,
@@ -89,13 +116,26 @@ describe('Tier 1 — clear keyword match', () => {
     expect(result.score).toBe(0); // raw score — controller applies 4 - score for isReversed
     expect(result.isScored).toBe(true);
   });
+
+  it('returns Tier 1 for Hindi digit "2"', () => {
+    const result = classifyTurn({
+      transcript: '2',
+      language: 'hi',
+      question: MOCK_QUESTION_EN,
+      retryCount: 0,
+    });
+
+    expect(result.tier).toBe(1);
+    expect(result.score).toBe(2);
+    expect(result.isScored).toBe(true);
+  });
 });
 
 // ─── Tier 2 ───────────────────────────────────────────────────────────────────
 
-describe('Tier 2 — no keyword, retryCount < 2', () => {
-  it('returns Tier 2 retry prompt at retryCount=0, no LLM call', async () => {
-    const result = await classifyTurn({
+describe('Tier 2 — no keyword match, retryCount < 4', () => {
+  it('returns Tier 2 at retryCount=0', () => {
+    const result = classifyTurn({
       transcript: 'umm I think maybe',
       language: 'en',
       question: MOCK_QUESTION_EN,
@@ -106,11 +146,10 @@ describe('Tier 2 — no keyword, retryCount < 2', () => {
     expect(result.score).toBeNull();
     expect(result.isScored).toBe(false);
     expect(result.responseText).toBeTruthy();
-    expect(chat).not.toHaveBeenCalled();
   });
 
-  it('returns Tier 2 retry prompt at retryCount=1, no LLM call', async () => {
-    const result = await classifyTurn({
+  it('returns Tier 2 at retryCount=1', () => {
+    const result = classifyTurn({
       transcript: 'hmm hard to say',
       language: 'en',
       question: MOCK_QUESTION_EN,
@@ -120,34 +159,53 @@ describe('Tier 2 — no keyword, retryCount < 2', () => {
     expect(result.tier).toBe(2);
     expect(result.score).toBeNull();
     expect(result.isScored).toBe(false);
-    expect(chat).not.toHaveBeenCalled();
+  });
+
+  it('returns Tier 2 at retryCount=3 (still under threshold of 4)', () => {
+    const result = classifyTurn({
+      transcript: 'not sure at all',
+      language: 'en',
+      question: MOCK_QUESTION_EN,
+      retryCount: 3,
+    });
+
+    expect(result.tier).toBe(2);
+    expect(result.score).toBeNull();
+    expect(result.isScored).toBe(false);
+  });
+
+  it('retry prompt contains number guidance', () => {
+    const result = classifyTurn({
+      transcript: 'umm',
+      language: 'en',
+      question: MOCK_QUESTION_EN,
+      retryCount: 0,
+    });
+
+    expect(result.responseText).toBe(RETRY_PROMPTS.en);
   });
 });
 
-// ─── Tier 3 — exhausted retries ───────────────────────────────────────────────
+// ─── Tier 3 — exhausted retries (no LLM) ─────────────────────────────────────
 
-describe('Tier 3 — retryCount >= 2', () => {
-  it('calls LLM when retryCount=2 and no keyword match', async () => {
-    chat.mockResolvedValue('Let me explain the question for you...');
-
-    const result = await classifyTurn({
+describe('Tier 3 — retryCount >= 4, static scale reminder (no LLM)', () => {
+  it('returns Tier 3 at retryCount=4 with scale reminder', () => {
+    const result = classifyTurn({
       transcript: 'Honestly I am not sure',
       language: 'en',
       question: MOCK_QUESTION_EN,
-      retryCount: 2,
+      retryCount: 4,
     });
 
     expect(result.tier).toBe(3);
     expect(result.score).toBeNull();
     expect(result.isScored).toBe(false);
-    expect(result.responseText).toBe('Let me explain the question for you...');
-    expect(chat).toHaveBeenCalledTimes(1);
+    expect(result.responseText).toContain(SCALE_REMINDER.en);
+    expect(result.responseText).toContain(MOCK_QUESTION_EN.textEn);
   });
 
-  it('calls LLM when retryCount > 2', async () => {
-    chat.mockResolvedValue('Here is a clarification...');
-
-    const result = await classifyTurn({
+  it('returns Tier 3 at retryCount=5', () => {
+    const result = classifyTurn({
       transcript: 'still confused',
       language: 'en',
       question: MOCK_QUESTION_EN,
@@ -155,40 +213,33 @@ describe('Tier 3 — retryCount >= 2', () => {
     });
 
     expect(result.tier).toBe(3);
-    expect(chat).toHaveBeenCalledTimes(1);
+    expect(result.score).toBeNull();
+    expect(result.isScored).toBe(false);
   });
-});
 
-// ─── Tier 3 — clarification detected ─────────────────────────────────────────
+  it('returns Tier 3 with Hindi scale reminder', () => {
+    const result = classifyTurn({
+      transcript: 'theek hai bhai',
+      language: 'hi',
+      question: MOCK_QUESTION_EN,
+      retryCount: 4,
+    });
 
-describe('Tier 3 — clarification request detected', () => {
-  it('calls LLM when clarification is detected at retryCount=0 (regardless of retryCount)', async () => {
-    chat.mockResolvedValue('This question asks how often you felt stressed...');
+    expect(result.tier).toBe(3);
+    expect(result.responseText).toContain(SCALE_REMINDER.hi);
+  });
 
-    const result = await classifyTurn({
+  it('transcript containing clarification words is now treated as Tier 2 (no LLM fallback)', () => {
+    // "what does that mean" — no longer triggers LLM, just treated as unmatched transcript
+    const result = classifyTurn({
       transcript: 'what does that mean?',
       language: 'en',
       question: MOCK_QUESTION_EN,
       retryCount: 0,
     });
 
-    expect(result.tier).toBe(3);
-    expect(result.score).toBeNull();
+    // No score match, retryCount=0 → Tier 2
+    expect(result.tier).toBe(2);
     expect(result.isScored).toBe(false);
-    expect(chat).toHaveBeenCalledTimes(1);
-  });
-
-  it('calls LLM when "explain" is detected even at retryCount=0', async () => {
-    chat.mockResolvedValue('Yeh sawaal puchhta hai...');
-
-    const result = await classifyTurn({
-      transcript: 'samjhao please',
-      language: 'hi',
-      question: MOCK_QUESTION_EN,
-      retryCount: 0,
-    });
-
-    expect(result.tier).toBe(3);
-    expect(chat).toHaveBeenCalledTimes(1);
   });
 });

@@ -2,7 +2,7 @@
  * src/controllers/session.controller.js
  *
  * Handles all session lifecycle endpoints.
- * Implements the turn loop: STT → Orchestrator → TTS → response.
+ * Implements the turn loop: STT (or text) → Orchestrator → TTS → response.
  *
  * Error codes follow API_CONTRACT.md exactly.
  * All errors go through next(error) per the project rule.
@@ -22,11 +22,26 @@ const COMPLETION_MESSAGES = {
   hi: 'Yeh the 10 sawaal. Mulyankan poora karne ke liye dhanyawad.',
 };
 
+// Scale instruction appended to each question for TTS (guides user to say a number)
+const SCALE_INSTRUCTION = {
+  en: 'Please answer with a number from 0 to 4, where 0 means Never and 4 means Very Often.',
+  hi: 'Kripya 0 se 4 tak ka number bolein, jahan 0 ka matlab Kabhi Nahi aur 4 ka matlab Hamesha hai.',
+};
+
+// Retry prompt used for preloading at session start
+const PRELOAD_RETRY_PROMPT = {
+  en: "I didn't catch that. Please say a number from 0 to 4.",
+  hi: 'Mujhe samajh nahi aaya. Kripya 0 se 4 tak ka number bolein.',
+};
+
 // ─── createSession ────────────────────────────────────────────────────────────
 
 /**
  * POST /api/sessions
- * Creates a new assessment session, fetches Q1, generates TTS audio.
+ * Creates a new assessment session, pre-generates TTS for all 10 questions
+ * and the retry prompt, and returns them for client-side caching.
+ *
+ * Any existing IN_PROGRESS session is automatically abandoned.
  */
 async function createSession(req, res, next) {
   try {
@@ -36,20 +51,18 @@ async function createSession(req, res, next) {
       return res.status(422).json({ success: false, message: "language must be 'en' or 'hi'" });
     }
 
-    // Check for existing IN_PROGRESS session
+    // Auto-abandon any existing IN_PROGRESS session (prevents stale session lockout)
     const existing = await prisma.session.findFirst({
       where: { userId: req.user.id, status: 'IN_PROGRESS' },
     });
     if (existing) {
-      return res.status(422).json({
-        success: false,
-        code: 'SESSION_IN_PROGRESS',
-        sessionId: existing.id,
-        message: 'You have an active session. Resume it or abandon it first.',
+      await prisma.session.update({
+        where: { id: existing.id },
+        data: { status: 'ABANDONED' },
       });
     }
 
-    // Create session
+    // Create new session
     const session = await prisma.session.create({
       data: {
         userId: req.user.id,
@@ -59,28 +72,42 @@ async function createSession(req, res, next) {
       },
     });
 
-    // Fetch Q1 (orderIndex = 1)
-    const question = await prisma.question.findUnique({
-      where: { orderIndex: 1 },
+    // Fetch all 10 questions
+    const questions = await prisma.question.findMany({
+      orderBy: { orderIndex: 'asc' },
     });
 
-    if (!question) {
+    if (questions.length === 0) {
       return next(new Error('No questions found in database'));
     }
 
-    const questionText = language === 'hi' ? question.textHi : question.textEn;
+    const scaleInstruction = SCALE_INSTRUCTION[language] || SCALE_INSTRUCTION.en;
+    const retryPrompt = PRELOAD_RETRY_PROMPT[language] || PRELOAD_RETRY_PROMPT.en;
 
-    // Generate TTS audio for Q1
-    const audioBuffer = await sarvamService.textToSpeech(questionText, language);
-    const audioBase64 = audioBuffer.toString('base64');
+    // Pre-generate TTS for all questions and retry prompt in parallel
+    const [allQuestionAudios, retryAudioBuffer] = await Promise.all([
+      Promise.all(
+        questions.map(async (q) => {
+          const questionText = language === 'hi' ? q.textHi : q.textEn;
+          const ttsText = `${questionText} ${scaleInstruction}`;
+          const audioBuffer = await sarvamService.textToSpeech(ttsText, language);
+          return {
+            questionIndex: q.orderIndex - 1, // 0-based
+            questionText,
+            audioBase64: audioBuffer.toString('base64'),
+          };
+        })
+      ),
+      sarvamService.textToSpeech(retryPrompt, language),
+    ]);
 
     return res.status(201).json({
       success: true,
       sessionId: session.id,
-      questionIndex: 0,
+      currentQuestionIndex: 0,
       totalQuestions: TOTAL_QUESTIONS,
-      questionText,
-      audioBase64,
+      allQuestions: allQuestionAudios,
+      retryAudioBase64: retryAudioBuffer.toString('base64'),
     });
   } catch (err) {
     next(err);
@@ -91,16 +118,19 @@ async function createSession(req, res, next) {
 
 /**
  * POST /api/sessions/:id/turn
- * Accepts audio blob, runs STT → Orchestrator → TTS, returns response audio.
+ * Accepts either an audio blob (multipart) OR a text field (JSON/form).
+ * Runs STT (if audio) or uses text directly, then Orchestrator → TTS → response.
+ *
+ * For tier 2 (retry), TTS is skipped — the client uses preloaded retry audio.
  */
 async function submitTurn(req, res, next) {
   try {
     const { id } = req.params;
     const { language } = req.body;
 
-    // Validate audio file present
-    if (!req.file) {
-      return res.status(422).json({ success: false, message: 'Audio file required' });
+    // Require either audio file or text input
+    if (!req.file && !req.body.text) {
+      return res.status(422).json({ success: false, message: 'Audio file or text input required' });
     }
 
     // Validate language
@@ -120,8 +150,14 @@ async function submitTurn(req, res, next) {
       return res.status(409).json({ success: false, message: 'Session is not in progress' });
     }
 
-    // Run STT
-    const transcript = await sarvamService.speechToText(req.file.buffer, language);
+    // Get transcript: from STT (audio) or directly from text input
+    let transcript;
+    if (req.file) {
+      const { transcript: sttTranscript } = await sarvamService.speechToText(req.file.buffer, language);
+      transcript = sttTranscript || '';
+    } else {
+      transcript = String(req.body.text).trim().slice(0, 500);
+    }
 
     // Guard: reject implausibly long transcripts
     if (transcript.length > 500) {
@@ -193,7 +229,6 @@ async function submitTurn(req, res, next) {
         // All questions answered — complete session
         isComplete = true;
 
-        // Calculate totalScore by summing all rawScores
         const allResponses = await prisma.response.findMany({
           where: { sessionId: id },
           select: { rawScore: true },
@@ -210,36 +245,23 @@ async function submitTurn(req, res, next) {
           },
         });
 
-        // Build completion response text
-        const ack = tierText; // ack was returned by orchestrator
-        responseText = `${ack} ${COMPLETION_MESSAGES[language]}`;
+        // Completion message: ack + completion text (TTS generated below)
+        responseText = `${tierText} ${COMPLETION_MESSAGES[language]}`;
       } else {
-        // Fetch next question for the response text
-        const nextQuestion = await prisma.question.findUnique({
-          where: { orderIndex: newQuestionIndex + 1 },
-        });
-        const nextQuestionText =
-          nextQuestion
-            ? language === 'hi'
-              ? nextQuestion.textHi
-              : nextQuestion.textEn
-            : '';
+        // Non-final scored turn: responseText is ack only (next question comes from client cache)
+        responseText = tierText;
 
-        responseText = `${tierText} ${nextQuestionText}`;
-
-        // Update session progress
         await prisma.session.update({
           where: { id },
           data: { currentQuestionIndex: newQuestionIndex },
         });
       }
     } else {
-      // Not scored — Tier 2 (retry) or Tier 3 (clarification)
+      // Not scored — Tier 2 (retry) or Tier 3 (scale reminder)
       const newTurnType = tier === 2 ? 'retry' : 'clarification';
       const newClarificationUsed = tier === 3;
       const newRetryCount = retryCount + 1;
 
-      // Upsert Response to increment retry state
       await prisma.response.upsert({
         where: { sessionId_questionId: { sessionId: id, questionId: question.id } },
         update: {
@@ -261,9 +283,13 @@ async function submitTurn(req, res, next) {
       });
     }
 
-    // Generate TTS for the response
-    const audioBuffer = await sarvamService.textToSpeech(responseText, language);
-    const audioBase64 = audioBuffer.toString('base64');
+    // Generate TTS for the response.
+    // Tier 2 skipped — client uses preloaded retry audio (no Sarvam TTS call needed).
+    let audioBase64 = null;
+    if (tier !== 2) {
+      const audioBuffer = await sarvamService.textToSpeech(responseText, language);
+      audioBase64 = audioBuffer.toString('base64');
+    }
 
     return res.status(200).json({
       success: true,
@@ -301,7 +327,6 @@ async function getSession(req, res, next) {
       return res.status(403).json({ success: false, message: 'Forbidden' });
     }
 
-    // Fetch the current question (next to be answered)
     const currentQuestion = await prisma.question.findUnique({
       where: { orderIndex: session.currentQuestionIndex + 1 },
     });

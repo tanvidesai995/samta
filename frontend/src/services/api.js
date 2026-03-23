@@ -157,9 +157,10 @@ export async function speechToText(audioBlob, language = 'en') {
 
 /**
  * Creates a new PSS-10 assessment session.
+ * Pre-generates TTS for all 10 questions and the retry prompt.
  *
  * @param {string} language - 'en' | 'hi'
- * @returns {Promise<{ sessionId, questionIndex, totalQuestions, questionText, audioBase64 }>}
+ * @returns {Promise<{ sessionId, currentQuestionIndex, totalQuestions, allQuestions, retryAudioBase64 }>}
  */
 export async function createSession(language) {
   return apiFetch('/sessions', {
@@ -169,14 +170,25 @@ export async function createSession(language) {
 }
 
 /**
- * Submits one audio turn and receives the next prompt.
+ * Submits one turn (audio or text) and receives the response prompt.
+ * For audio turns, pass audioBlob and leave text null.
+ * For text turns, pass text (0–4) and leave audioBlob null.
  *
  * @param {string} sessionId
- * @param {Blob} audioBlob - WAV audio blob from MediaRecorder
+ * @param {Blob|null} audioBlob - WAV audio blob from MediaRecorder, or null for text turn
  * @param {string} language - 'en' | 'hi'
+ * @param {string|null} text - Typed answer (e.g. "2"), or null for audio turn
  * @returns {Promise<{ isComplete, questionIndex, tier, transcript, score, totalScore?, responseText, audioBase64 }>}
  */
-export async function submitTurn(sessionId, audioBlob, language) {
+export async function submitTurn(sessionId, audioBlob, language, text = null) {
+  if (text !== null) {
+    // Text-only turn: send as JSON, backend skips STT
+    return apiFetch(`/sessions/${sessionId}/turn`, {
+      method: 'POST',
+      body: JSON.stringify({ language, text }),
+    });
+  }
+  // Audio turn: multipart FormData
   const formData = new FormData();
   formData.append('audio', audioBlob, 'response.wav');
   formData.append('language', language);

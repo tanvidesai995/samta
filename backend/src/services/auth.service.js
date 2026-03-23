@@ -76,9 +76,11 @@ async function register({ name, password }) {
  * @throws {Error} With message 'INVALID_CREDENTIALS' if uid or password is wrong
  */
 async function login({ uid, password }) {
+  const normalizedUid = typeof uid === 'string' ? uid.trim().toUpperCase() : '';
+
   // Find user by UID — case-insensitive to be forgiving of input
   const user = await prisma.user.findUnique({
-    where: { uid: uid.toUpperCase() },
+    where: { uid: normalizedUid },
   });
 
   // Use constant-time comparison to prevent timing attacks.

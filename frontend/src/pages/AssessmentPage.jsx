@@ -3,10 +3,11 @@
  *
  * The main assessment flow page.
  * Drives the useAssessmentSession turn loop automatically on mount.
- * No visible record button — recording starts automatically after audio.
+ * Displays question text, scale legend, and "You said:" transcript.
+ * Accepts typed answers (0–4) as an alternative to voice via text input.
  */
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useAssessmentSession } from '../hooks/useAssessmentSession';
@@ -27,29 +28,37 @@ const STATUS_TEXT = {
   },
 };
 
+const SCALE_LABELS = {
+  en: '0 = Never  |  1 = Almost Never  |  2 = Sometimes  |  3 = Fairly Often  |  4 = Very Often',
+  hi: '0 = Kabhi Nahi  |  1 = Bahut Kam  |  2 = Kabhi Kabhi  |  3 = Aksar  |  4 = Hamesha',
+};
+
 export function AssessmentPage() {
   const navigate = useNavigate();
   const { language } = useAuth();
   const {
     questionIndex,
     totalQuestions,
+    currentQuestionText,
+    lastTranscript,
     isPlaying,
     isListening,
     isProcessing,
     isComplete,
     error,
     startSession,
+    handleTextTurn,
   } = useAssessmentSession();
 
-  // Start session on mount
+  const [textInput, setTextInput] = useState('');
+
   useEffect(() => {
     startSession();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Navigate to complete page when assessment finishes
   useEffect(() => {
     if (isComplete) {
-      setTimeout(() => navigate('/complete'), 1500); // small delay for final audio
+      setTimeout(() => navigate('/complete'), 1500);
     }
   }, [isComplete, navigate]);
 
@@ -66,33 +75,108 @@ export function AssessmentPage() {
 
   const progressPct = (questionIndex / totalQuestions) * 100;
 
+  const handleTextSubmit = (e) => {
+    e.preventDefault();
+    const val = textInput.trim();
+    if (val === '' || !isListening) return;
+    setTextInput('');
+    handleTextTurn(val);
+  };
+
   return (
-    <div className="assessment-page">
+    <div
+      className="min-h-screen flex flex-col items-center justify-center p-6"
+      style={{ background: 'linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)' }}
+    >
       {/* Progress bar */}
-      <div className="progress-container">
-        <div className="progress-bar" style={{ width: `${progressPct}%` }} />
-        <span className="progress-label">
-          {questionIndex} / {totalQuestions}
-        </span>
+      <div className="fixed top-0 left-0 right-0 h-1.5 bg-white/10 flex items-center">
+        <div
+          className="progress-bar h-full transition-[width] duration-500 ease-out rounded-r-sm"
+          style={{
+            width: `${progressPct}%`,
+            background: 'linear-gradient(90deg, #7c3aed, #a78bfa)',
+          }}
+        />
       </div>
+      <span className="fixed top-3.5 right-5 text-xs text-white/60 font-medium tracking-widest">
+        {questionIndex} / {totalQuestions}
+      </span>
 
-      {/* Central status area */}
-      <div className="status-area">
-        {/* Animated pulse circle — visible only while listening */}
-        <div className={`pulse-circle ${isListening ? 'pulse-active' : ''}`} />
+      {/* Central content */}
+      <div className="flex flex-col items-center gap-6 w-full max-w-lg">
+        {/* Animated pulse circle */}
+        <div className={`${styles.pulseCircle} ${isListening ? styles.pulseActive : ''}`} />
 
-        <p className="status-text" aria-live="polite">
+        <p className="text-2xl font-semibold text-white/90 tracking-wide text-center m-0" aria-live="polite">
           {statusText}
         </p>
 
+        {/* Current question text */}
+        {currentQuestionText && (
+          <p
+            className="text-base text-white/80 text-center leading-relaxed m-0 px-2"
+            aria-live="polite"
+          >
+            {currentQuestionText}
+          </p>
+        )}
+
+        {/* Scale legend */}
+        <p className="text-xs text-white/50 text-center m-0 tracking-wide">
+          {SCALE_LABELS[lang] || SCALE_LABELS.en}
+        </p>
+
+        {/* "You said" transcript */}
+        {lastTranscript && (
+          <p className="text-sm text-white/60 italic text-center m-0">
+            You said: &ldquo;{lastTranscript}&rdquo;
+          </p>
+        )}
+
+        {/* Text input alternative */}
+        <form
+          onSubmit={handleTextSubmit}
+          className="flex gap-2 items-center"
+          aria-label="Type your answer"
+        >
+          <input
+            type="number"
+            min="0"
+            max="4"
+            step="1"
+            value={textInput}
+            onChange={(e) => setTextInput(e.target.value)}
+            disabled={!isListening}
+            placeholder="Or type 0–4"
+            className="w-28 rounded-lg px-3 py-2 text-center text-white text-sm font-semibold outline-none disabled:opacity-30"
+            style={{
+              background: 'rgba(255,255,255,0.1)',
+              border: '1px solid rgba(167,139,250,0.4)',
+            }}
+          />
+          <button
+            type="submit"
+            disabled={!isListening || textInput === ''}
+            className="rounded-lg px-4 py-2 text-sm font-semibold text-white border-none cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-90 transition-opacity"
+            style={{ background: 'linear-gradient(135deg, #7c3aed, #a78bfa)' }}
+          >
+            {lang === 'hi' ? 'भेजें' : 'Submit'}
+          </button>
+        </form>
+
         {/* Error display */}
         {error && (
-          <div className="error-box" role="alert">
-            <p className="error-message">{error}</p>
+          <div
+            className="rounded-2xl p-6 text-center max-w-xs backdrop-blur-sm"
+            style={{ background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.35)' }}
+            role="alert"
+          >
+            <p className="text-red-300 text-sm mb-3 m-0">{error}</p>
             <button
-              className="retry-btn"
               onClick={startSession}
               aria-label="Try again"
+              className="text-white border-none rounded-lg px-6 py-2.5 text-sm font-semibold cursor-pointer hover:opacity-90 transition-opacity"
+              style={{ background: 'linear-gradient(135deg, #7c3aed, #a78bfa)' }}
             >
               {lang === 'hi' ? 'Phir koshish karein' : 'Try again'}
             </button>

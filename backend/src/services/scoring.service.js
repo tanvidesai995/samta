@@ -14,18 +14,18 @@
 
 const SCORE_MAP = {
   en: {
-    0: ['never', 'not at all', 'zero', 'no', 'none'],
-    1: ['almost never', 'rarely', 'seldom', 'hardly ever'],
-    2: ['sometimes', 'occasionally', 'at times', 'now and then'],
-    3: ['fairly often', 'often', 'frequently', 'quite often'],
-    4: ['very often', 'always', 'constantly', 'all the time'],
+    0: ['never', 'not at all', 'zero', 'no', 'none', '0'],
+    1: ['almost never', 'rarely', 'seldom', 'hardly ever', 'one', '1'],
+    2: ['sometimes', 'occasionally', 'at times', 'now and then', 'two', '2'],
+    3: ['fairly often', 'often', 'frequently', 'quite often', 'three', 'free', '3'],
+    4: ['very often', 'always', 'constantly', 'all the time', 'four', '4'],
   },
   hi: {
-    0: ['kabhi nahi', 'bilkul nahi', 'nahi', 'zero'],
-    1: ['bahut kam', 'shayad hi kabhi', 'ek baar'],
-    2: ['kabhi kabhi', 'thoda', 'kuch baar'],
-    3: ['aksar', 'baar baar', 'kaafi baar'],
-    4: ['bahut aksar', 'hamesha', 'lagatar', 'roz'],
+    0: ['kabhi nahi', 'bilkul nahi', 'nahi', 'zero', 'shunya', '0'],
+    1: ['bahut kam', 'shayad hi kabhi', 'ek', 'ek baar', '1'],
+    2: ['kabhi kabhi', 'thoda', 'kuch baar', 'do', '2'],
+    3: ['aksar', 'baar baar', 'kaafi baar', 'teen', '3'],
+    4: ['bahut aksar', 'hamesha', 'lagatar', 'roz', 'char', '4'],
   },
 };
 
@@ -41,6 +41,12 @@ const CLARIFICATION_KEYWORDS = {
   hi: ['kya', 'matlab', 'samjhao', 'samajh', 'dobara', 'phir', 'maafi'],
 };
 
+function normalizeText(value) {
+  if (typeof value === 'string') return value.trim().toLowerCase();
+  if (value === null || value === undefined) return '';
+  return String(value).trim().toLowerCase();
+}
+
 /**
  * Maps a transcript to a PSS-10 score (0–4) using word-boundary regex matching.
  * Returns null if no keyword matches.
@@ -53,8 +59,9 @@ const CLARIFICATION_KEYWORDS = {
  * @returns {number|null} Score 0–4 or null
  */
 function mapTranscriptToScore(transcript, language) {
-  if (!transcript || !SCORE_MAP[language]) return null;
-  const lower = transcript.toLowerCase();
+  if (!SCORE_MAP[language]) return null;
+  const lower = normalizeText(transcript);
+  if (!lower) return null;
 
   for (let score = 4; score >= 0; score--) {
     const keywords = SCORE_MAP[language][score] || [];
@@ -89,8 +96,9 @@ function applyReverseScore(score) {
  * @returns {boolean}
  */
 function isClarificationRequest(transcript, language) {
-  if (!transcript || !CLARIFICATION_KEYWORDS[language]) return false;
-  const lower = transcript.toLowerCase();
+  if (!CLARIFICATION_KEYWORDS[language]) return false;
+  const lower = normalizeText(transcript);
+  if (!lower) return false;
   return CLARIFICATION_KEYWORDS[language].some((kw) => lower.includes(kw));
 }
 

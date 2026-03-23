@@ -29,28 +29,24 @@ export function LanguageSelectionPage() {
 
   function handleConfirm() {
     setLanguage(selected);
-    // Milestone 2: navigate to /assessment
-    // For now, navigate to a placeholder route
     navigate('/assessment');
   }
 
   return (
-    <div style={styles.page}>
-      <div style={styles.container}>
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-5">
+      <div className="w-full max-w-lg">
         {/* Header */}
-        <div style={styles.header}>
-          <h1 style={styles.title}>Select Language</h1>
-          <p style={styles.subtitle}>
-            {user ? `Welcome, ${user.name}` : 'Choose your preferred language for the assessment'}
-          </p>
-          <p style={styles.subtitleSecondary}>
-            भाषा चुनें / Choose language
-          </p>
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Select Language</h1>
+          {user && (
+            <p className="text-gray-600 text-base mb-1">Welcome, {user.name}</p>
+          )}
+          <p className="text-gray-400 text-sm">भाषा चुनें / Choose your language</p>
         </div>
 
         {/* Language cards */}
         <div
-          style={styles.languageGrid}
+          className="grid grid-cols-2 gap-4 mb-8"
           role="radiogroup"
           aria-label="Language selection"
         >
@@ -60,16 +56,22 @@ export function LanguageSelectionPage() {
               role="radio"
               aria-checked={selected === lang.code}
               onClick={() => handleSelect(lang.code)}
-              style={{
-                ...styles.languageCard,
-                ...(selected === lang.code ? styles.languageCardSelected : {}),
-              }}
+              className={`relative flex flex-col items-center gap-2 p-6 rounded-2xl border-2 cursor-pointer transition-all duration-200 bg-white ${
+                selected === lang.code
+                  ? 'border-indigo-500 bg-indigo-50 shadow-md shadow-indigo-100'
+                  : 'border-gray-200 hover:border-indigo-300 hover:shadow-sm'
+              }`}
             >
-              <span style={styles.flag} aria-hidden="true">{lang.flag}</span>
-              <span style={styles.langLabel}>{lang.label}</span>
-              <span style={styles.langNative}>{lang.nativeLabel}</span>
+              <span className="text-4xl leading-none" aria-hidden="true">{lang.flag}</span>
+              <span className="text-base font-semibold text-gray-900">{lang.label}</span>
+              <span className="text-sm text-gray-500">{lang.nativeLabel}</span>
               {selected === lang.code && (
-                <span style={styles.checkmark} aria-hidden="true">✓</span>
+                <span
+                  className="absolute top-2.5 right-2.5 w-5 h-5 bg-indigo-600 text-white rounded-full flex items-center justify-center text-xs font-bold"
+                  aria-hidden="true"
+                >
+                  ✓
+                </span>
               )}
             </button>
           ))}
@@ -79,124 +81,21 @@ export function LanguageSelectionPage() {
         <button
           onClick={handleConfirm}
           disabled={!selected}
-          style={{
-            ...styles.confirmButton,
-            ...(!selected ? styles.confirmButtonDisabled : {}),
-          }}
           aria-label={`Continue in ${SUPPORTED_LANGUAGES.find(l => l.code === selected)?.label}`}
+          className={`w-full py-3.5 text-base font-semibold rounded-full border-none transition-all ${
+            selected
+              ? 'bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer shadow-lg shadow-indigo-200'
+              : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+          }`}
         >
           Continue →
         </button>
 
         {/* Mid-assessment note */}
-        <p style={styles.note}>
+        <p className="text-center text-xs text-gray-400 mt-4">
           You can change the language at any point during the assessment.
         </p>
       </div>
     </div>
   );
 }
-
-const styles = {
-  page: {
-    minHeight: '100vh',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#F9FAFB',
-    padding: '20px',
-    fontFamily: 'system-ui, sans-serif',
-  },
-  container: {
-    width: '100%',
-    maxWidth: '480px',
-    textAlign: 'center',
-  },
-  header: {
-    marginBottom: '32px',
-  },
-  title: {
-    fontSize: '28px',
-    fontWeight: '700',
-    color: '#111827',
-    margin: '0 0 8px',
-  },
-  subtitle: {
-    fontSize: '16px',
-    color: '#374151',
-    margin: '0 0 4px',
-  },
-  subtitleSecondary: {
-    fontSize: '14px',
-    color: '#6B7280',
-    margin: 0,
-  },
-  languageGrid: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '16px',
-    marginBottom: '32px',
-  },
-  languageCard: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '8px',
-    padding: '24px 16px',
-    borderRadius: '12px',
-    border: '2px solid #E5E7EB',
-    cursor: 'pointer',
-    backgroundColor: 'white',
-    transition: 'all 0.2s',
-    position: 'relative',
-    boxShadow: '0 1px 4px rgba(0,0,0,0.04)',
-  },
-  languageCardSelected: {
-    border: '2px solid #4F46E5',
-    backgroundColor: '#EEF2FF',
-    boxShadow: '0 4px 12px rgba(79,70,229,0.15)',
-  },
-  flag: {
-    fontSize: '36px',
-    lineHeight: '1',
-  },
-  langLabel: {
-    fontSize: '16px',
-    fontWeight: '600',
-    color: '#111827',
-  },
-  langNative: {
-    fontSize: '14px',
-    color: '#6B7280',
-  },
-  checkmark: {
-    position: 'absolute',
-    top: '8px',
-    right: '8px',
-    color: '#4F46E5',
-    fontSize: '18px',
-    fontWeight: '700',
-  },
-  confirmButton: {
-    padding: '14px 48px',
-    fontSize: '17px',
-    fontWeight: '600',
-    borderRadius: '50px',
-    border: 'none',
-    cursor: 'pointer',
-    backgroundColor: '#4F46E5',
-    color: 'white',
-    marginBottom: '16px',
-    boxShadow: '0 4px 12px rgba(79,70,229,0.3)',
-  },
-  confirmButtonDisabled: {
-    backgroundColor: '#D1D5DB',
-    boxShadow: 'none',
-    cursor: 'not-allowed',
-  },
-  note: {
-    fontSize: '13px',
-    color: '#9CA3AF',
-    margin: 0,
-  },
-};

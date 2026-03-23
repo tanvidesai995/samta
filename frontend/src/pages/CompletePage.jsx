@@ -27,12 +27,23 @@ export function CompletePage() {
   const c = CONTENT[lang] || CONTENT.en;
 
   return (
-    <div className="complete-page">
-      <div className="complete-card">
-        <div className="complete-icon" aria-hidden="true">✓</div>
-        <h1 className="complete-heading">{c.heading}</h1>
-        <p className="complete-message">{c.message}</p>
-        <Link to="/language-select" className="complete-link">
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-5">
+      <div className="bg-white rounded-2xl shadow-lg p-10 w-full max-w-md text-center">
+        {/* Success icon */}
+        <div
+          className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"
+          aria-hidden="true"
+        >
+          <span className="text-green-600 text-4xl font-bold">✓</span>
+        </div>
+
+        <h1 className="text-2xl font-bold text-gray-900 mb-3">{c.heading}</h1>
+        <p className="text-gray-500 text-base mb-8 leading-relaxed">{c.message}</p>
+
+        <Link
+          to="/language-select"
+          className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3 rounded-xl transition-colors no-underline text-sm"
+        >
           {c.link}
         </Link>
       </div>

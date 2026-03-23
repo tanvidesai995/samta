@@ -21,17 +21,12 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Where to send the user after successful auth
   const redirectTo = location.state?.from?.pathname || '/language-select';
 
-  // Toggle between login and register modes
   const [mode, setMode] = useState('login'); // 'login' | 'register'
-
-  // Form state
   const [formData, setFormData] = useState({ name: '', uid: '', password: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
-  // Shown after registration — user must save their UID
   const [registeredUID, setRegisteredUID] = useState('');
 
   function handleChange(e) {
@@ -50,9 +45,7 @@ export function LoginPage() {
         navigate(redirectTo, { replace: true });
       } else {
         const data = await register(formData.name.trim(), formData.password);
-        // Show the UID — user MUST save it, it's their login identifier
         setRegisteredUID(data.uid);
-        // Don't navigate yet; let user acknowledge/copy their UID
       }
     } catch (err) {
       setError(err.message || 'Something went wrong. Please try again.');
@@ -65,38 +58,36 @@ export function LoginPage() {
     navigate(redirectTo, { replace: true });
   }
 
-  // ─── Post-registration UID acknowledgement screen ───────────────────────────
+  // ─── Post-registration UID acknowledgement screen ──────────────────────────
   if (registeredUID) {
     return (
-      <div style={styles.page}>
-        <div style={styles.card}>
-          <div style={styles.successIcon} aria-hidden="true">✅</div>
-          <h1 style={styles.title}>Registration Successful</h1>
-          <p style={styles.subtitle}>
-            Your unique login ID has been created. Please save it — you will
-            need this to log in.
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-5">
+        <div className="bg-white rounded-2xl shadow-lg p-10 w-full max-w-md text-center">
+          <div className="text-5xl mb-4" aria-hidden="true">✅</div>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">Registration Successful</h1>
+          <p className="text-gray-500 text-sm mb-6">
+            Your unique login ID has been created. Please save it — you will need this to log in.
           </p>
 
-          <div style={styles.uidDisplay} aria-label="Your login ID">
-            <p style={styles.uidLabel}>Your Login ID</p>
-            <p style={styles.uidValue}>{registeredUID}</p>
+          <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-5 mb-4" aria-label="Your login ID">
+            <p className="text-xs text-gray-500 mb-2 uppercase tracking-wide font-medium">Your Login ID</p>
+            <p className="text-3xl font-bold font-mono text-indigo-700 tracking-widest mb-3">{registeredUID}</p>
             <button
               onClick={() => navigator.clipboard?.writeText(registeredUID)}
-              style={styles.copyButton}
+              className="text-xs px-4 py-1.5 rounded-md border border-indigo-200 text-indigo-600 hover:bg-indigo-100 transition-colors cursor-pointer bg-white"
               aria-label="Copy login ID to clipboard"
             >
               📋 Copy
             </button>
           </div>
 
-          <p style={styles.uidWarning}>
-            ⚠️ You cannot recover this ID if you lose it. Write it down or save
-            it somewhere safe.
+          <p className="text-amber-600 text-xs mb-6 leading-relaxed">
+            ⚠️ You cannot recover this ID if you lose it. Write it down or save it somewhere safe.
           </p>
 
           <button
             onClick={handleContinueAfterRegister}
-            style={styles.button}
+            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition-colors cursor-pointer border-none text-base"
           >
             I've saved my ID — Continue
           </button>
@@ -105,44 +96,39 @@ export function LoginPage() {
     );
   }
 
-  // ─── Login / Register form ────────────────────────────────────────────────────
+  // ─── Login / Register form ─────────────────────────────────────────────────
   return (
-    <div style={styles.page}>
-      <div style={styles.card}>
-        <h1 style={styles.title}>Samta</h1>
-        <p style={styles.subtitle}>Psychometric Assessment Platform</p>
-
-        {/* Mode toggle */}
-        <div style={styles.modeToggle} role="tablist">
-          <button
-            role="tab"
-            aria-selected={mode === 'login'}
-            onClick={() => { setMode('login'); setError(''); }}
-            style={{
-              ...styles.modeButton,
-              ...(mode === 'login' ? styles.modeButtonActive : {}),
-            }}
-          >
-            Log In
-          </button>
-          <button
-            role="tab"
-            aria-selected={mode === 'register'}
-            onClick={() => { setMode('register'); setError(''); }}
-            style={{
-              ...styles.modeButton,
-              ...(mode === 'register' ? styles.modeButtonActive : {}),
-            }}
-          >
-            Register
-          </button>
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-5">
+      <div className="bg-white rounded-2xl shadow-lg p-10 w-full max-w-md">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-1">Samta</h1>
+          <p className="text-gray-400 text-sm">Psychometric Assessment Platform</p>
         </div>
 
-        <form onSubmit={handleSubmit} style={styles.form} noValidate>
+        {/* Mode toggle */}
+        <div className="flex rounded-xl overflow-hidden border border-gray-200 mb-7" role="tablist">
+          {['login', 'register'].map((m) => (
+            <button
+              key={m}
+              role="tab"
+              aria-selected={mode === m}
+              onClick={() => { setMode(m); setError(''); }}
+              className={`flex-1 py-2.5 text-sm font-medium transition-colors cursor-pointer border-none ${
+                mode === m
+                  ? 'bg-indigo-600 text-white'
+                  : 'bg-white text-gray-500 hover:bg-gray-50'
+              }`}
+            >
+              {m === 'login' ? 'Log In' : 'Register'}
+            </button>
+          ))}
+        </div>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           {/* Name field (register only) */}
           {mode === 'register' && (
-            <div style={styles.field}>
-              <label htmlFor="name" style={styles.label}>Full Name</label>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="name" className="text-sm font-medium text-gray-700">Full Name</label>
               <input
                 id="name"
                 name="name"
@@ -154,15 +140,15 @@ export function LoginPage() {
                 required
                 minLength={2}
                 maxLength={100}
-                style={styles.input}
+                className="px-3 py-2.5 text-sm border border-gray-300 rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-shadow"
               />
             </div>
           )}
 
           {/* UID field (login only) */}
           {mode === 'login' && (
-            <div style={styles.field}>
-              <label htmlFor="uid" style={styles.label}>Login ID</label>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="uid" className="text-sm font-medium text-gray-700">Login ID</label>
               <input
                 id="uid"
                 name="uid"
@@ -173,14 +159,14 @@ export function LoginPage() {
                 onChange={handleChange}
                 required
                 maxLength={10}
-                style={{ ...styles.input, fontFamily: 'monospace', textTransform: 'uppercase' }}
+                className="px-3 py-2.5 text-sm border border-gray-300 rounded-lg w-full font-mono uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-shadow"
               />
             </div>
           )}
 
           {/* Password field */}
-          <div style={styles.field}>
-            <label htmlFor="password" style={styles.label}>Password</label>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="password" className="text-sm font-medium text-gray-700">Password</label>
             <input
               id="password"
               name="password"
@@ -191,22 +177,23 @@ export function LoginPage() {
               onChange={handleChange}
               required
               minLength={6}
-              style={styles.input}
+              className="px-3 py-2.5 text-sm border border-gray-300 rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-shadow"
             />
           </div>
 
           {/* Error message */}
           {error && (
-            <p role="alert" style={styles.error}>{error}</p>
+            <p role="alert" className="text-red-600 text-sm text-center m-0">{error}</p>
           )}
 
           <button
             type="submit"
             disabled={isSubmitting}
-            style={{
-              ...styles.button,
-              ...(isSubmitting ? styles.buttonDisabled : {}),
-            }}
+            className={`mt-1 py-3 text-base font-semibold rounded-xl border-none text-white transition-colors ${
+              isSubmitting
+                ? 'bg-gray-400 cursor-not-allowed'
+                : 'bg-indigo-600 hover:bg-indigo-700 cursor-pointer'
+            }`}
           >
             {isSubmitting
               ? 'Please wait...'
@@ -219,140 +206,3 @@ export function LoginPage() {
     </div>
   );
 }
-
-const styles = {
-  page: {
-    minHeight: '100vh',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#F9FAFB',
-    padding: '20px',
-    fontFamily: 'system-ui, sans-serif',
-  },
-  card: {
-    backgroundColor: 'white',
-    borderRadius: '12px',
-    boxShadow: '0 4px 24px rgba(0,0,0,0.08)',
-    padding: '40px',
-    width: '100%',
-    maxWidth: '420px',
-    textAlign: 'center',
-  },
-  title: {
-    fontSize: '28px',
-    fontWeight: '700',
-    color: '#111827',
-    margin: '0 0 8px',
-  },
-  subtitle: {
-    fontSize: '15px',
-    color: '#6B7280',
-    margin: '0 0 24px',
-  },
-  modeToggle: {
-    display: 'flex',
-    borderRadius: '8px',
-    overflow: 'hidden',
-    border: '1px solid #E5E7EB',
-    marginBottom: '24px',
-  },
-  modeButton: {
-    flex: 1,
-    padding: '10px',
-    border: 'none',
-    cursor: 'pointer',
-    fontSize: '14px',
-    fontWeight: '500',
-    backgroundColor: 'white',
-    color: '#6B7280',
-    transition: 'background-color 0.2s',
-  },
-  modeButtonActive: {
-    backgroundColor: '#4F46E5',
-    color: 'white',
-  },
-  form: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '16px',
-    textAlign: 'left',
-  },
-  field: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '6px',
-  },
-  label: {
-    fontSize: '14px',
-    fontWeight: '500',
-    color: '#374151',
-  },
-  input: {
-    padding: '10px 14px',
-    fontSize: '15px',
-    borderRadius: '8px',
-    border: '1px solid #D1D5DB',
-    outline: 'none',
-    width: '100%',
-    boxSizing: 'border-box',
-  },
-  error: {
-    color: '#DC2626',
-    fontSize: '14px',
-    margin: 0,
-    textAlign: 'center',
-  },
-  button: {
-    padding: '12px',
-    fontSize: '16px',
-    fontWeight: '600',
-    borderRadius: '8px',
-    border: 'none',
-    cursor: 'pointer',
-    backgroundColor: '#4F46E5',
-    color: 'white',
-    marginTop: '8px',
-  },
-  buttonDisabled: {
-    backgroundColor: '#9CA3AF',
-    cursor: 'not-allowed',
-  },
-  successIcon: {
-    fontSize: '48px',
-    marginBottom: '16px',
-  },
-  uidDisplay: {
-    backgroundColor: '#F3F4F6',
-    borderRadius: '8px',
-    padding: '20px',
-    margin: '16px 0',
-  },
-  uidLabel: {
-    fontSize: '13px',
-    color: '#6B7280',
-    margin: '0 0 8px',
-  },
-  uidValue: {
-    fontSize: '28px',
-    fontWeight: '700',
-    fontFamily: 'monospace',
-    color: '#111827',
-    letterSpacing: '2px',
-    margin: '0 0 12px',
-  },
-  copyButton: {
-    fontSize: '13px',
-    padding: '6px 14px',
-    borderRadius: '6px',
-    border: '1px solid #D1D5DB',
-    cursor: 'pointer',
-    backgroundColor: 'white',
-  },
-  uidWarning: {
-    fontSize: '13px',
-    color: '#D97706',
-    margin: '0 0 16px',
-    lineHeight: '1.5',
-  },
-};

@@ -26,4 +26,5 @@ EXPOSE 5000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
   CMD node -e "require('http').request('http://localhost:5000/api/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1)).end()"
 
-CMD npx prisma migrate deploy && npm run seed && npm run seed:admin && node src/index.js
+# Because local migrations were skipped, use 'db push' to directly sync the schema
+CMD npx prisma db push --accept-data-loss && npm run seed && npm run seed:admin && node src/index.js

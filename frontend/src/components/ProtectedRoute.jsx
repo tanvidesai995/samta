@@ -22,14 +22,7 @@ export function ProtectedRoute({ children, redirectTo = '/login' }) {
   // to avoid a flash of the login page for returning users
   if (isLoading) {
     return (
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: '100vh',
-        fontFamily: 'sans-serif',
-        color: '#666',
-      }}>
+      <div className="min-h-screen flex items-center justify-center text-gray-400 text-sm">
         Loading...
       </div>
     );

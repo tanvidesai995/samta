@@ -14,6 +14,7 @@ import { useAssessmentSession } from '../src/hooks/useAssessmentSession';
 vi.mock('../src/services/api', () => ({
   createSession: vi.fn(),
   submitTurn: vi.fn(),
+  abandonSession: vi.fn(),
 }));
 
 import { createSession, submitTurn } from '../src/services/api';

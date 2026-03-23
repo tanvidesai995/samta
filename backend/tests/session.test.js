@@ -76,6 +76,15 @@ jest.mock('@prisma/client', () => {
         if (where.orderIndex === 2) return Promise.resolve(mockNextQuestion);
         return Promise.resolve(null);
       }),
+      findMany: jest.fn().mockResolvedValue(
+        Array.from({ length: 10 }, (_, i) => ({
+          id: `question-uuid-${i + 1}`,
+          orderIndex: i + 1,
+          textEn: `Question ${i + 1} in English`,
+          textHi: `Question ${i + 1} in Hindi`,
+          isReversed: [4, 5, 7, 8].includes(i + 1),
+        }))
+      ),
     },
     response: {
       findUnique: jest.fn().mockResolvedValue(null), // No existing response by default
@@ -118,7 +127,7 @@ beforeEach(() => {
 
   // Default audio mock — returns a buffer that .toString('base64') works on
   sarvamService.textToSpeech.mockResolvedValue(Buffer.from('fake-audio-data'));
-  sarvamService.speechToText.mockResolvedValue('sometimes');
+  sarvamService.speechToText.mockResolvedValue({ transcript: 'sometimes' });
 
   // Default Tier 1 orchestrator response
   orchestrator.classifyTurn.mockResolvedValue({
@@ -132,7 +141,7 @@ beforeEach(() => {
 // ─── POST /api/sessions ───────────────────────────────────────────────────────
 
 describe('POST /api/sessions', () => {
-  it('returns 201 with sessionId and audioBase64 with valid JWT', async () => {
+  it('returns 201 with sessionId, allQuestions, and retryAudioBase64', async () => {
     const res = await request(app)
       .post('/api/sessions')
       .set('Authorization', `Bearer ${VALID_TOKEN}`)
@@ -141,9 +150,13 @@ describe('POST /api/sessions', () => {
     expect(res.status).toBe(201);
     expect(res.body.success).toBe(true);
     expect(res.body.sessionId).toBeDefined();
-    expect(res.body.audioBase64).toBeDefined();
-    expect(res.body.questionIndex).toBe(0);
+    expect(res.body.currentQuestionIndex).toBe(0);
     expect(res.body.totalQuestions).toBe(10);
+    expect(Array.isArray(res.body.allQuestions)).toBe(true);
+    expect(res.body.allQuestions).toHaveLength(10);
+    expect(res.body.allQuestions[0]).toHaveProperty('audioBase64');
+    expect(res.body.allQuestions[0]).toHaveProperty('questionText');
+    expect(res.body.retryAudioBase64).toBeDefined();
   });
 
   it('returns 401 without JWT', async () => {
@@ -262,14 +275,14 @@ describe('POST /api/sessions/:id/turn', () => {
     expect(res.body.message).toBe('Forbidden');
   });
 
-  it('returns 422 when audio file is missing', async () => {
+  it('returns 422 when neither audio file nor text is provided', async () => {
     const res = await request(app)
       .post('/api/sessions/session-uuid-1/turn')
       .set('Authorization', `Bearer ${VALID_TOKEN}`)
       .send({ language: 'en' });
 
     expect(res.status).toBe(422);
-    expect(res.body.message).toBe('Audio file required');
+    expect(res.body.message).toMatch(/audio.*text|text.*audio/i);
   });
 
   it('returns 422 when transcript is longer than 500 characters', async () => {
@@ -283,7 +296,7 @@ describe('POST /api/sessions/:id/turn', () => {
       currentQuestionIndex: 0,
     });
 
-    sarvamService.speechToText.mockResolvedValue('a'.repeat(501));
+    sarvamService.speechToText.mockResolvedValue({ transcript: 'a'.repeat(501) });
 
     const res = await request(app)
       .post('/api/sessions/session-uuid-1/turn')
