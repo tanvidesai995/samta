@@ -17,23 +17,6 @@ const prisma = new PrismaClient();
 
 const TOTAL_QUESTIONS = 10;
 
-const COMPLETION_MESSAGES = {
-  en: "That's all 10 questions. Thank you for completing the assessment.",
-  hi: 'Yeh the 10 sawaal. Mulyankan poora karne ke liye dhanyawad.',
-};
-
-// Scale instruction appended to each question for TTS (guides user to say a number)
-const SCALE_INSTRUCTION = {
-  en: 'Please answer with a number from 0 to 4, where 0 means Never and 4 means Very Often.',
-  hi: 'Kripya 0 se 4 tak ka number bolein, jahan 0 ka matlab Kabhi Nahi aur 4 ka matlab Hamesha hai.',
-};
-
-// Retry prompt used for preloading at session start
-const PRELOAD_RETRY_PROMPT = {
-  en: "I didn't catch that. Please say a number from 0 to 4.",
-  hi: 'Mujhe samajh nahi aaya. Kripya 0 se 4 tak ka number bolein.',
-};
-
 // ─── createSession ────────────────────────────────────────────────────────────
 
 /**
@@ -81,33 +64,17 @@ async function createSession(req, res, next) {
       return next(new Error('No questions found in database'));
     }
 
-    const scaleInstruction = SCALE_INSTRUCTION[language] || SCALE_INSTRUCTION.en;
-    const retryPrompt = PRELOAD_RETRY_PROMPT[language] || PRELOAD_RETRY_PROMPT.en;
-
-    // Pre-generate TTS for all questions and retry prompt in parallel
-    const [allQuestionAudios, retryAudioBuffer] = await Promise.all([
-      Promise.all(
-        questions.map(async (q) => {
-          const questionText = language === 'hi' ? q.textHi : q.textEn;
-          const ttsText = `${questionText} ${scaleInstruction}`;
-          const audioBuffer = await sarvamService.textToSpeech(ttsText, language);
-          return {
-            questionIndex: q.orderIndex - 1, // 0-based
-            questionText,
-            audioBase64: audioBuffer.toString('base64'),
-          };
-        })
-      ),
-      sarvamService.textToSpeech(retryPrompt, language),
-    ]);
+    const allQuestions = questions.map((q) => ({
+      questionIndex: q.orderIndex - 1, // 0-based
+      questionText: language === 'hi' ? q.textHi : q.textEn,
+    }));
 
     return res.status(201).json({
       success: true,
       sessionId: session.id,
       currentQuestionIndex: 0,
       totalQuestions: TOTAL_QUESTIONS,
-      allQuestions: allQuestionAudios,
-      retryAudioBase64: retryAudioBuffer.toString('base64'),
+      allQuestions,
     });
   } catch (err) {
     next(err);
@@ -183,19 +150,19 @@ async function submitTurn(req, res, next) {
     });
     const retryCount = existingResponse?.retryCount ?? 0;
 
-    // Run orchestrator — determines tier, score, responseText
-    const { tier, score: rawScore, responseText: tierText, isScored } = await orchestrator.classifyTurn({
+    // Run orchestrator — determines tier, score, audioKey
+    const { tier, score: rawScore, audioKey, isScored } = orchestrator.classifyTurn({
       transcript,
       language,
       question,
       retryCount,
     });
 
-    let responseText = tierText;
     let finalScore = rawScore;
     let newQuestionIndex = session.currentQuestionIndex;
     let isComplete = false;
     let totalScore = null;
+    let audioSequence = [];
 
     if (isScored) {
       // Apply reverse scoring if question is reversed
@@ -245,16 +212,16 @@ async function submitTurn(req, res, next) {
           },
         });
 
-        // Completion message: ack + completion text (TTS generated below)
-        responseText = `${tierText} ${COMPLETION_MESSAGES[language]}`;
+        // ack → completion jingle (complete.wav plays on CompletePage)
+        audioSequence = [audioKey];
       } else {
-        // Non-final scored turn: responseText is ack only (next question comes from client cache)
-        responseText = tierText;
-
         await prisma.session.update({
           where: { id },
           data: { currentQuestionIndex: newQuestionIndex },
         });
+
+        // ack → next question
+        audioSequence = [audioKey, `question_${newQuestionIndex + 1}`];
       }
     } else {
       // Not scored — Tier 2 (retry) or Tier 3 (scale reminder)
@@ -281,14 +248,9 @@ async function submitTurn(req, res, next) {
           retryCount: newRetryCount,
         },
       });
-    }
 
-    // Generate TTS for the response.
-    // Tier 2 skipped — client uses preloaded retry audio (no Sarvam TTS call needed).
-    let audioBase64 = null;
-    if (tier !== 2) {
-      const audioBuffer = await sarvamService.textToSpeech(responseText, language);
-      audioBase64 = audioBuffer.toString('base64');
+      // retry or scale_reminder, then re-ask the same question
+      audioSequence = [audioKey, `question_${session.currentQuestionIndex + 1}`];
     }
 
     return res.status(200).json({
@@ -301,8 +263,7 @@ async function submitTurn(req, res, next) {
       transcript,
       score: finalScore,
       ...(isComplete && { totalScore }),
-      responseText,
-      audioBase64,
+      audioSequence,
     });
   } catch (err) {
     next(err);

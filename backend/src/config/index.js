@@ -55,7 +55,7 @@ const config = {
       model: 'bulbul:v3',
       speakers: {
         en: 'shubh',  // English (Indian accent) voice
-        hi: 'manisha',  // Hindi voice
+        hi: 'ritu',  // Hindi voice
       },
       outputAudioCodec: 'wav',
       outputAudioBitrate: '128k',

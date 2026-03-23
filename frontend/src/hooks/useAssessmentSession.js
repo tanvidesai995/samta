@@ -2,7 +2,10 @@
  * src/hooks/useAssessmentSession.js
  *
  * Manages the full assessment turn loop:
- *   startSession → cache all question audios → playAudio(Q1) → startRecording → handleTurn → repeat
+ *   startSession → play intro → play Q1 → startRecording → handleTurn → repeat
+ *
+ * Audio is served from pre-recorded static files in /public/audio/{lang}/.
+ * No base64 audio is transferred over the network.
  *
  * No visible record button — recording starts automatically after audio playback ends.
  * 5-second silence fallback auto-stops the MediaRecorder.
@@ -10,27 +13,9 @@
  */
 
 import { useState, useRef, useCallback } from 'react';
-import { createSession, submitTurn, abandonSession } from '../services/api';
+import { createSession, submitTurn } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
-/**
- * Custom hook for the PSS-10 assessment session lifecycle.
- *
- * @returns {{
- *   sessionId: string|null,
- *   questionIndex: number,
- *   totalQuestions: number,
- *   currentQuestionText: string,
- *   lastTranscript: string,
- *   isPlaying: boolean,
- *   isListening: boolean,
- *   isProcessing: boolean,
- *   isComplete: boolean,
- *   error: string|null,
- *   startSession: () => void,
- *   handleTextTurn: (text: string) => void,
- * }}
- */
 export function useAssessmentSession() {
   const { language } = useAuth();
 
@@ -46,60 +31,68 @@ export function useAssessmentSession() {
 
   const mediaRecorderRef = useRef(null);
   const chunksRef = useRef([]);
-  const sessionIdRef = useRef(null); // keep a ref for async callbacks
+  const sessionIdRef = useRef(null);
   const silenceTimerRef = useRef(null);
   const activeAudioRef = useRef(null);
-  const activeAudioUrlRef = useRef(null);
-  const textSubmittedRef = useRef(false); // prevents double-processing when text is submitted during recording
-  const questionsCacheRef = useRef([]); // [{questionIndex, questionText, audioBase64}]
-  const retryAudioCacheRef = useRef(null); // preloaded retry prompt base64
+  const textSubmittedRef = useRef(false);
+  const questionTextsRef = useRef([]); // [{questionIndex, questionText}] — text only, no audio
+
+  // ─── Audio helpers ───────────────────────────────────────────────────────────
 
   const stopActiveAudio = useCallback(() => {
     if (activeAudioRef.current) {
       try {
         activeAudioRef.current.onended = null;
         activeAudioRef.current.onerror = null;
-        if (typeof activeAudioRef.current.pause === 'function') {
-          activeAudioRef.current.pause();
-        }
+        activeAudioRef.current.pause();
         activeAudioRef.current.src = '';
       } catch {
         // no-op cleanup guard
       }
       activeAudioRef.current = null;
     }
-
-    if (activeAudioUrlRef.current) {
-      URL.revokeObjectURL(activeAudioUrlRef.current);
-      activeAudioUrlRef.current = null;
-    }
   }, []);
 
-  const playAudio = useCallback(async (base64) => {
-    stopActiveAudio();
+  /**
+   * Plays a pre-recorded audio file from /public/audio/{lang}/{key}.wav.
+   * Resolves when the audio ends or errors.
+   */
+  const playAudioFile = useCallback(
+    (key) => {
+      stopActiveAudio();
+      const lang = language || 'en';
 
-    return new Promise((resolve) => {
-      const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
-      const blob = new Blob([bytes], { type: 'audio/wav' });
-      const url = URL.createObjectURL(blob);
-      const audio = new Audio(url);
+      return new Promise((resolve) => {
+        const audio = new Audio(`/audio/${lang}/${key}.wav`);
+        activeAudioRef.current = audio;
 
-      activeAudioRef.current = audio;
-      activeAudioUrlRef.current = url;
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          stopActiveAudio();
+          resolve();
+        };
 
-      let settled = false;
-      const finish = () => {
-        if (settled) return;
-        settled = true;
-        stopActiveAudio();
-        resolve();
-      };
+        audio.onended = finish;
+        audio.onerror = finish;
+        audio.play().catch(finish);
+      });
+    },
+    [language, stopActiveAudio]
+  );
 
-      audio.onended = finish;
-      audio.onerror = finish;
-      audio.play().catch(finish);
-    });
-  }, [stopActiveAudio]);
+  /**
+   * Plays a sequence of audio keys in order, waiting for each to finish.
+   */
+  const playAudioSequence = useCallback(
+    async (sequence) => {
+      for (const key of sequence) {
+        await playAudioFile(key);
+      }
+    },
+    [playAudioFile]
+  );
 
   // ─── handleTurn ─────────────────────────────────────────────────────────────
 
@@ -114,32 +107,19 @@ export function useAssessmentSession() {
         setIsProcessing(false);
 
         if (data.isComplete) {
-          // Play completion audio (ack + completion message)
+          // Play ack only; complete.wav plays on CompletePage
           setIsPlaying(true);
-          await playAudio(data.audioBase64);
+          await playAudioSequence(data.audioSequence);
           setIsPlaying(false);
           setIsComplete(true);
-        } else if (data.score !== null) {
-          // Scored non-final turn: play ack audio, then cached next question audio
-          setIsPlaying(true);
-          await playAudio(data.audioBase64); // ack only
-          const next = questionsCacheRef.current[data.questionIndex];
-          if (next) {
-            setCurrentQuestionText(next.questionText);
-            await playAudio(next.audioBase64); // cached question
-          }
-          setIsPlaying(false);
-          await startRecording(currentSessionId); // eslint-disable-line no-use-before-define
         } else {
-          // Retry (tier 2) or scale reminder (tier 3)
-          setIsPlaying(true);
-          if (data.tier === 2 && retryAudioCacheRef.current) {
-            // Use preloaded retry audio (no audioBase64 returned from backend for tier 2)
-            await playAudio(retryAudioCacheRef.current);
-          } else if (data.audioBase64) {
-            // Tier 3 scale reminder: audio generated by backend
-            await playAudio(data.audioBase64);
+          // Play ack + next question (or retry/scale_reminder + same question)
+          const nextQuestion = questionTextsRef.current[data.questionIndex];
+          if (nextQuestion) {
+            setCurrentQuestionText(nextQuestion.questionText);
           }
+          setIsPlaying(true);
+          await playAudioSequence(data.audioSequence);
           setIsPlaying(false);
           await startRecording(currentSessionId); // eslint-disable-line no-use-before-define
         }
@@ -148,65 +128,65 @@ export function useAssessmentSession() {
         setError(err.message || 'An error occurred. Please try again.');
       }
     },
-    [language, playAudio]
+    [language, playAudioSequence]
   );
 
   // ─── startRecording ─────────────────────────────────────────────────────────
 
-  const startRecording = useCallback(async (currentSessionId) => {
-    try {
-      setIsListening(true);
-      chunksRef.current = [];
-      textSubmittedRef.current = false; // reset flag at start of each recording turn
+  const startRecording = useCallback(
+    async (currentSessionId) => {
+      try {
+        setIsListening(true);
+        chunksRef.current = [];
+        textSubmittedRef.current = false;
 
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const mediaRecorder = new MediaRecorder(stream);
-      mediaRecorderRef.current = mediaRecorder;
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mediaRecorder = new MediaRecorder(stream);
+        mediaRecorderRef.current = mediaRecorder;
 
-      mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) {
-          chunksRef.current.push(e.data);
-        }
-      };
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) {
+            chunksRef.current.push(e.data);
+          }
+        };
 
-      mediaRecorder.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
-        clearTimeout(silenceTimerRef.current);
+        mediaRecorder.onstop = async () => {
+          stream.getTracks().forEach((t) => t.stop());
+          clearTimeout(silenceTimerRef.current);
+          setIsListening(false);
+
+          if (textSubmittedRef.current) {
+            textSubmittedRef.current = false;
+            return;
+          }
+
+          const blob = new Blob(chunksRef.current, { type: 'audio/wav' });
+          await handleTurn(currentSessionId, blob);
+        };
+
+        mediaRecorder.start();
+
+        silenceTimerRef.current = setTimeout(() => {
+          if (mediaRecorderRef.current?.state === 'recording') {
+            mediaRecorderRef.current.stop();
+          }
+        }, 5000);
+      } catch {
         setIsListening(false);
-
-        // If text was submitted during this recording turn, discard the audio blob
-        if (textSubmittedRef.current) {
-          textSubmittedRef.current = false;
-          return;
-        }
-
-        const blob = new Blob(chunksRef.current, { type: 'audio/wav' });
-        await handleTurn(currentSessionId, blob);
-      };
-
-      mediaRecorder.start();
-
-      // 5-second silence fallback — auto-stop if user hasn't finished
-      silenceTimerRef.current = setTimeout(() => {
-        if (mediaRecorderRef.current?.state === 'recording') {
-          mediaRecorderRef.current.stop();
-        }
-      }, 5000);
-    } catch (err) {
-      setIsListening(false);
-      setError('Microphone permission denied. Please allow microphone access and try again.');
-    }
-  }, [handleTurn]);
+        setError('Microphone permission denied. Please allow microphone access and try again.');
+      }
+    },
+    [handleTurn]
+  );
 
   // ─── handleTextTurn ─────────────────────────────────────────────────────────
 
   const handleTextTurn = useCallback(
     async (text) => {
-      // Mark that text was submitted — onstop handler will discard the audio blob
       textSubmittedRef.current = true;
       clearTimeout(silenceTimerRef.current);
       if (mediaRecorderRef.current?.state === 'recording') {
-        mediaRecorderRef.current.stop(); // fires onstop, which no-ops due to flag
+        mediaRecorderRef.current.stop();
       }
       setIsListening(false);
       await handleTurn(sessionIdRef.current, null, text);
@@ -224,8 +204,7 @@ export function useAssessmentSession() {
     setLastTranscript('');
     setSessionId(null);
     sessionIdRef.current = null;
-    questionsCacheRef.current = [];
-    retryAudioCacheRef.current = null;
+    questionTextsRef.current = [];
 
     try {
       setIsProcessing(true);
@@ -235,9 +214,8 @@ export function useAssessmentSession() {
       sessionIdRef.current = newSessionId;
       setQuestionIndex(data.currentQuestionIndex ?? 0);
 
-      // Cache all question audios and retry audio
-      questionsCacheRef.current = data.allQuestions || [];
-      retryAudioCacheRef.current = data.retryAudioBase64 || null;
+      // Store question texts for display
+      questionTextsRef.current = data.allQuestions || [];
 
       // Set first question text
       const firstQuestion = (data.allQuestions || [])[0];
@@ -247,19 +225,17 @@ export function useAssessmentSession() {
 
       setIsProcessing(false);
 
-      // Play first question audio from cache
-      if (firstQuestion) {
-        setIsPlaying(true);
-        await playAudio(firstQuestion.audioBase64);
-        setIsPlaying(false);
-      }
+      // Play intro then first question
+      setIsPlaying(true);
+      await playAudioSequence(['intro', 'question_1']);
+      setIsPlaying(false);
 
       await startRecording(newSessionId);
     } catch (err) {
       setIsProcessing(false);
       setError(err.message || 'Failed to start session. Please try again.');
     }
-  }, [language, playAudio, startRecording]);
+  }, [language, playAudioSequence, startRecording]);
 
   return {
     sessionId,

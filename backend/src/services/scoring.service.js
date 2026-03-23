@@ -102,22 +102,38 @@ function isClarificationRequest(transcript, language) {
   return CLARIFICATION_KEYWORDS[language].some((kw) => lower.includes(kw));
 }
 
+// Number of pre-recorded ack files per language (must match generate-audio.js)
+const ACK_COUNTS = { en: 6, hi: 5 };
+// Number of pre-recorded retry files (same for both languages)
+const RETRY_COUNT = 3;
+
 /**
- * Returns a random acknowledgement string from the pool.
+ * Returns a random acknowledgement audio file key, e.g. "ack_3".
  *
  * @param {string} language - 'en' | 'hi'
  * @returns {string}
  */
-function getRandomAck(language) {
-  const pool = ACK_POOL[language] || ACK_POOL.en;
-  return pool[Math.floor(Math.random() * pool.length)];
+function getRandomAckKey(language) {
+  const count = ACK_COUNTS[language] || ACK_COUNTS.en;
+  return `ack_${Math.floor(Math.random() * count) + 1}`;
+}
+
+/**
+ * Returns a random retry prompt audio file key, e.g. "retry_2".
+ * Same pool for both languages.
+ *
+ * @returns {string}
+ */
+function getRandomRetryKey() {
+  return `retry_${Math.floor(Math.random() * RETRY_COUNT) + 1}`;
 }
 
 module.exports = {
   mapTranscriptToScore,
   applyReverseScore,
   isClarificationRequest,
-  getRandomAck,
+  getRandomAckKey,
+  getRandomRetryKey,
   SCORE_MAP,
   ACK_POOL,
   CLARIFICATION_KEYWORDS,

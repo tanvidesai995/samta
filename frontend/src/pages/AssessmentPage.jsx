@@ -58,7 +58,7 @@ export function AssessmentPage() {
 
   useEffect(() => {
     if (isComplete) {
-      setTimeout(() => navigate('/complete'), 1500);
+      navigate('/complete');
     }
   }, [isComplete, navigate]);
 
