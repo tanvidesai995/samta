@@ -2,13 +2,12 @@
  * tests/orchestrator.test.js
  *
  * Unit tests for orchestrator.service.js.
- * LLM (sarvam-chat.service) removed — Tier 3 is now a static scale reminder.
+ * Verifies that classifyTurn returns the correct tier, score, audioKey, and isScored.
  */
 
 require('./setup');
 
-const { classifyTurn, RETRY_PROMPTS, SCALE_REMINDER } = require('../src/services/orchestrator.service');
-const { ACK_POOL } = require('../src/services/scoring.service');
+const { classifyTurn } = require('../src/services/orchestrator.service');
 
 const MOCK_QUESTION_EN = {
   textEn: 'In the last month, how often have you been upset?',
@@ -36,7 +35,7 @@ describe('Tier 1 — clear keyword match', () => {
     expect(result.tier).toBe(1);
     expect(result.score).toBe(2);
     expect(result.isScored).toBe(true);
-    expect(ACK_POOL.en).toContain(result.responseText);
+    expect(result.audioKey).toMatch(/^ack_[1-6]$/);
   });
 
   it('returns Tier 1 for digit "2"', () => {
@@ -129,6 +128,20 @@ describe('Tier 1 — clear keyword match', () => {
     expect(result.score).toBe(2);
     expect(result.isScored).toBe(true);
   });
+
+  it('Tier 1 audioKey is always a valid ack key', () => {
+    const results = Array.from({ length: 20 }, () =>
+      classifyTurn({ transcript: 'sometimes', language: 'en', question: MOCK_QUESTION_EN, retryCount: 0 })
+    );
+    results.forEach((r) => expect(r.audioKey).toMatch(/^ack_[1-6]$/));
+  });
+
+  it('Hindi Tier 1 audioKey is within ack_1 to ack_5 range', () => {
+    const results = Array.from({ length: 20 }, () =>
+      classifyTurn({ transcript: '2', language: 'hi', question: MOCK_QUESTION_EN, retryCount: 0 })
+    );
+    results.forEach((r) => expect(r.audioKey).toMatch(/^ack_[1-5]$/));
+  });
 });
 
 // ─── Tier 2 ───────────────────────────────────────────────────────────────────
@@ -145,7 +158,7 @@ describe('Tier 2 — no keyword match, retryCount < 4', () => {
     expect(result.tier).toBe(2);
     expect(result.score).toBeNull();
     expect(result.isScored).toBe(false);
-    expect(result.responseText).toBeTruthy();
+    expect(result.audioKey).toMatch(/^retry_[1-3]$/);
   });
 
   it('returns Tier 2 at retryCount=1', () => {
@@ -174,7 +187,7 @@ describe('Tier 2 — no keyword match, retryCount < 4', () => {
     expect(result.isScored).toBe(false);
   });
 
-  it('retry prompt contains number guidance', () => {
+  it('audioKey is a retry key', () => {
     const result = classifyTurn({
       transcript: 'umm',
       language: 'en',
@@ -182,14 +195,24 @@ describe('Tier 2 — no keyword match, retryCount < 4', () => {
       retryCount: 0,
     });
 
-    expect(result.responseText).toBe(RETRY_PROMPTS.en);
+    expect(result.audioKey).toMatch(/^retry_[1-3]$/);
+  });
+
+  it('Tier 2 audioKey varies across multiple calls (randomised)', () => {
+    const keys = new Set(
+      Array.from({ length: 30 }, () =>
+        classifyTurn({ transcript: 'umm', language: 'en', question: MOCK_QUESTION_EN, retryCount: 0 }).audioKey
+      )
+    );
+    // With 30 samples and 3 possible values, we should see more than 1 unique key
+    expect(keys.size).toBeGreaterThan(1);
   });
 });
 
 // ─── Tier 3 — exhausted retries (no LLM) ─────────────────────────────────────
 
 describe('Tier 3 — retryCount >= 4, static scale reminder (no LLM)', () => {
-  it('returns Tier 3 at retryCount=4 with scale reminder', () => {
+  it('returns Tier 3 at retryCount=4 with scale_reminder audioKey', () => {
     const result = classifyTurn({
       transcript: 'Honestly I am not sure',
       language: 'en',
@@ -200,8 +223,7 @@ describe('Tier 3 — retryCount >= 4, static scale reminder (no LLM)', () => {
     expect(result.tier).toBe(3);
     expect(result.score).toBeNull();
     expect(result.isScored).toBe(false);
-    expect(result.responseText).toContain(SCALE_REMINDER.en);
-    expect(result.responseText).toContain(MOCK_QUESTION_EN.textEn);
+    expect(result.audioKey).toBe('scale_reminder');
   });
 
   it('returns Tier 3 at retryCount=5', () => {
@@ -217,7 +239,7 @@ describe('Tier 3 — retryCount >= 4, static scale reminder (no LLM)', () => {
     expect(result.isScored).toBe(false);
   });
 
-  it('returns Tier 3 with Hindi scale reminder', () => {
+  it('returns Tier 3 for Hindi — audioKey is still "scale_reminder"', () => {
     const result = classifyTurn({
       transcript: 'theek hai bhai',
       language: 'hi',
@@ -226,7 +248,7 @@ describe('Tier 3 — retryCount >= 4, static scale reminder (no LLM)', () => {
     });
 
     expect(result.tier).toBe(3);
-    expect(result.responseText).toContain(SCALE_REMINDER.hi);
+    expect(result.audioKey).toBe('scale_reminder');
   });
 
   it('transcript containing clarification words is now treated as Tier 2 (no LLM fallback)', () => {

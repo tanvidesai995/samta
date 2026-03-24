@@ -11,8 +11,10 @@ const {
   mapTranscriptToScore,
   applyReverseScore,
   isClarificationRequest,
-  getRandomAck,
-  ACK_POOL,
+  getRandomAckKey,
+  getRandomRetryKey,
+  ACK_COUNTS,
+  RETRY_COUNT,
 } = require('../src/services/scoring.service');
 
 // ─── mapTranscriptToScore ─────────────────────────────────────────────────────
@@ -159,23 +161,57 @@ describe('isClarificationRequest', () => {
   });
 });
 
-// ─── getRandomAck ─────────────────────────────────────────────────────────────
+// ─── getRandomAckKey ──────────────────────────────────────────────────────────
 
-describe('getRandomAck', () => {
-  it('returns a string from the EN ACK_POOL', () => {
-    const ack = getRandomAck('en');
-    expect(typeof ack).toBe('string');
-    expect(ACK_POOL.en).toContain(ack);
+describe('getRandomAckKey', () => {
+  it('returns an ack key in ack_1..ack_6 range for EN', () => {
+    const key = getRandomAckKey('en');
+    expect(key).toMatch(/^ack_[1-6]$/);
   });
 
-  it('returns a string from the HI ACK_POOL', () => {
-    const ack = getRandomAck('hi');
-    expect(typeof ack).toBe('string');
-    expect(ACK_POOL.hi).toContain(ack);
+  it('returns an ack key in ack_1..ack_5 range for HI', () => {
+    const key = getRandomAckKey('hi');
+    expect(key).toMatch(/^ack_[1-5]$/);
   });
 
-  it('falls back to EN pool for unknown language', () => {
-    const ack = getRandomAck('fr');
-    expect(ACK_POOL.en).toContain(ack);
+  it('falls back to EN count for unknown language', () => {
+    const key = getRandomAckKey('fr');
+    expect(key).toMatch(/^ack_[1-6]$/);
+  });
+
+  it('EN ack keys never exceed ack_6 over 100 calls', () => {
+    for (let i = 0; i < 100; i++) {
+      expect(getRandomAckKey('en')).toMatch(/^ack_[1-6]$/);
+    }
+  });
+
+  it('HI ack keys never exceed ack_5 over 100 calls', () => {
+    for (let i = 0; i < 100; i++) {
+      expect(getRandomAckKey('hi')).toMatch(/^ack_[1-5]$/);
+    }
+  });
+});
+
+// ─── getRandomRetryKey ────────────────────────────────────────────────────────
+
+describe('getRandomRetryKey', () => {
+  it('returns a retry key in retry_1..retry_3 range', () => {
+    const key = getRandomRetryKey();
+    expect(key).toMatch(/^retry_[1-3]$/);
+  });
+
+  it('retry keys never exceed retry_3 over 100 calls', () => {
+    for (let i = 0; i < 100; i++) {
+      expect(getRandomRetryKey()).toMatch(/^retry_[1-3]$/);
+    }
+  });
+
+  it('ACK_COUNTS matches expected file counts', () => {
+    expect(ACK_COUNTS.en).toBe(6);
+    expect(ACK_COUNTS.hi).toBe(5);
+  });
+
+  it('RETRY_COUNT matches expected file count', () => {
+    expect(RETRY_COUNT).toBe(3);
   });
 });

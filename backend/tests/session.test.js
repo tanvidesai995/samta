@@ -2,8 +2,8 @@
  * tests/session.test.js
  *
  * Integration tests for session endpoints.
- * Mocks sarvam.service and orchestrator.service — no real API calls.
- * Follows the auth.test.js pattern exactly.
+ * Mocks sarvam.service (STT only) and orchestrator.service — no real API calls.
+ * TTS is no longer called at runtime; all audio comes from pre-recorded static files.
  */
 
 require('./setup');
@@ -57,7 +57,7 @@ jest.mock('@prisma/client', () => {
 
   const mockPrismaInstance = {
     session: {
-      findFirst: jest.fn().mockResolvedValue(null), // No existing session by default
+      findFirst: jest.fn().mockResolvedValue(null),
       create: jest.fn().mockResolvedValue({ ...mockSession }),
       findUnique: jest.fn().mockImplementation(({ where }) => {
         if (where.id === 'session-uuid-1') return Promise.resolve({ ...mockSession, status: sessionStatus });
@@ -87,7 +87,7 @@ jest.mock('@prisma/client', () => {
       ),
     },
     response: {
-      findUnique: jest.fn().mockResolvedValue(null), // No existing response by default
+      findUnique: jest.fn().mockResolvedValue(null),
       upsert: jest.fn().mockResolvedValue(mockResponse),
       findMany: jest.fn().mockResolvedValue([{ rawScore: 2 }]),
     },
@@ -99,7 +99,7 @@ jest.mock('@prisma/client', () => {
   };
 });
 
-// ─── Mock Sarvam service ──────────────────────────────────────────────────────
+// ─── Mock Sarvam service (STT only — TTS is no longer used at runtime) ────────
 jest.mock('../src/services/sarvam.service');
 const sarvamService = require('../src/services/sarvam.service');
 
@@ -125,15 +125,14 @@ const ADMIN_TOKEN = makeToken('admin-uuid', 'SAMTA-ADMIN', 'admin');
 beforeEach(() => {
   jest.clearAllMocks();
 
-  // Default audio mock — returns a buffer that .toString('base64') works on
-  sarvamService.textToSpeech.mockResolvedValue(Buffer.from('fake-audio-data'));
+  // STT mock — classifyTurn reads the transcript to score
   sarvamService.speechToText.mockResolvedValue({ transcript: 'sometimes' });
 
-  // Default Tier 1 orchestrator response
-  orchestrator.classifyTurn.mockResolvedValue({
+  // Default Tier 1 orchestrator response (synchronous — classifyTurn is not async)
+  orchestrator.classifyTurn.mockReturnValue({
     tier: 1,
     score: 2,
-    responseText: 'Got it.',
+    audioKey: 'ack_1',
     isScored: true,
   });
 });
@@ -141,7 +140,7 @@ beforeEach(() => {
 // ─── POST /api/sessions ───────────────────────────────────────────────────────
 
 describe('POST /api/sessions', () => {
-  it('returns 201 with sessionId, allQuestions, and retryAudioBase64', async () => {
+  it('returns 201 with sessionId, allQuestions (text only — no audioBase64)', async () => {
     const res = await request(app)
       .post('/api/sessions')
       .set('Authorization', `Bearer ${VALID_TOKEN}`)
@@ -154,9 +153,11 @@ describe('POST /api/sessions', () => {
     expect(res.body.totalQuestions).toBe(10);
     expect(Array.isArray(res.body.allQuestions)).toBe(true);
     expect(res.body.allQuestions).toHaveLength(10);
-    expect(res.body.allQuestions[0]).toHaveProperty('audioBase64');
     expect(res.body.allQuestions[0]).toHaveProperty('questionText');
-    expect(res.body.retryAudioBase64).toBeDefined();
+    expect(res.body.allQuestions[0]).toHaveProperty('questionIndex');
+    // TTS is pre-recorded — no base64 audio in response
+    expect(res.body.allQuestions[0]).not.toHaveProperty('audioBase64');
+    expect(res.body).not.toHaveProperty('retryAudioBase64');
   });
 
   it('returns 401 without JWT', async () => {
@@ -182,7 +183,7 @@ describe('POST /api/sessions', () => {
 // ─── POST /api/sessions/:id/turn ─────────────────────────────────────────────
 
 describe('POST /api/sessions/:id/turn', () => {
-  it('Tier 1: questionIndex increments, isComplete false', async () => {
+  it('Tier 1: returns audioSequence with ack + next question key', async () => {
     const res = await request(app)
       .post('/api/sessions/session-uuid-1/turn')
       .set('Authorization', `Bearer ${VALID_TOKEN}`)
@@ -194,15 +195,19 @@ describe('POST /api/sessions/:id/turn', () => {
     expect(res.body.isComplete).toBe(false);
     expect(res.body.tier).toBe(1);
     expect(res.body.score).toBe(2);
-    expect(res.body.audioBase64).toBeDefined();
     expect(res.body.transcript).toBe('sometimes');
+    // audioSequence: [ackKey, nextQuestionKey]
+    expect(Array.isArray(res.body.audioSequence)).toBe(true);
+    expect(res.body.audioSequence[0]).toMatch(/^ack_[1-6]$/);
+    expect(res.body.audioSequence[1]).toBe('question_2');
+    expect(res.body).not.toHaveProperty('audioBase64');
   });
 
-  it('Tier 2: questionIndex unchanged, score null', async () => {
-    orchestrator.classifyTurn.mockResolvedValue({
+  it('Tier 2: questionIndex unchanged, audioSequence has retry key + same question', async () => {
+    orchestrator.classifyTurn.mockReturnValue({
       tier: 2,
       score: null,
-      responseText: "I didn't quite catch that.",
+      audioKey: 'retry_2',
       isScored: false,
     });
 
@@ -217,9 +222,30 @@ describe('POST /api/sessions/:id/turn', () => {
     expect(res.body.score).toBeNull();
     expect(res.body.questionIndex).toBe(0); // unchanged
     expect(res.body.isComplete).toBe(false);
+    expect(res.body.audioSequence[0]).toMatch(/^retry_[1-3]$/);
+    expect(res.body.audioSequence[1]).toBe('question_1'); // re-ask same question
   });
 
-  it('10th answer: isComplete true, totalScore returned', async () => {
+  it('Tier 3: audioSequence has scale_reminder + same question', async () => {
+    orchestrator.classifyTurn.mockReturnValue({
+      tier: 3,
+      score: null,
+      audioKey: 'scale_reminder',
+      isScored: false,
+    });
+
+    const res = await request(app)
+      .post('/api/sessions/session-uuid-1/turn')
+      .set('Authorization', `Bearer ${VALID_TOKEN}`)
+      .attach('audio', Buffer.from('fake-wav-data'), { filename: 'response.wav', contentType: 'audio/wav' })
+      .field('language', 'en');
+
+    expect(res.status).toBe(200);
+    expect(res.body.tier).toBe(3);
+    expect(res.body.audioSequence).toEqual(['scale_reminder', 'question_1']);
+  });
+
+  it('10th answer: isComplete true, totalScore returned, audioSequence has ack only', async () => {
     const { PrismaClient } = require('@prisma/client');
     const mockPrisma = new PrismaClient();
 
@@ -251,8 +277,55 @@ describe('POST /api/sessions/:id/turn', () => {
 
     expect(res.status).toBe(200);
     expect(res.body.isComplete).toBe(true);
-    expect(res.body.totalScore).toBeDefined();
+    expect(res.body.totalScore).toBe(20);
     expect(res.body.questionIndex).toBe(10);
+    // Completion: only ack in audioSequence (complete.wav plays on CompletePage)
+    expect(res.body.audioSequence).toHaveLength(1);
+    expect(res.body.audioSequence[0]).toMatch(/^ack_[1-6]$/);
+  });
+
+  it('reverse scoring: Q4 (isReversed=true) stores 4 - rawScore in DB', async () => {
+    const { PrismaClient } = require('@prisma/client');
+    const mockPrisma = new PrismaClient();
+
+    // Session at Q4 (currentQuestionIndex = 3, orderIndex = 4, isReversed = true)
+    mockPrisma.session.findUnique.mockResolvedValueOnce({
+      id: 'session-uuid-1',
+      userId: 'user-uuid-1',
+      language: 'en',
+      status: 'IN_PROGRESS',
+      currentQuestionIndex: 3,
+    });
+    mockPrisma.question.findUnique.mockResolvedValueOnce({
+      id: 'question-uuid-4',
+      orderIndex: 4,
+      textEn: 'Q4 reversed',
+      textHi: 'Q4 reversed hi',
+      isReversed: true,
+    });
+
+    // Orchestrator returns rawScore = 0 (user said "never")
+    orchestrator.classifyTurn.mockReturnValue({
+      tier: 1,
+      score: 0,
+      audioKey: 'ack_1',
+      isScored: true,
+    });
+
+    const res = await request(app)
+      .post('/api/sessions/session-uuid-1/turn')
+      .set('Authorization', `Bearer ${VALID_TOKEN}`)
+      .field('text', 'never')
+      .field('language', 'en');
+
+    expect(res.status).toBe(200);
+    // With isReversed=true and rawScore=0: finalScore = 4 - 0 = 4
+    expect(res.body.score).toBe(4);
+
+    // Verify the DB upsert was called with rawScore: 4 (not 0)
+    const upsertCall = mockPrisma.response.upsert.mock.calls[0][0];
+    expect(upsertCall.update.rawScore).toBe(4);
+    expect(upsertCall.create.rawScore).toBe(4);
   });
 
   it('returns 401 without JWT', async () => {

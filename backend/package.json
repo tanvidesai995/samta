@@ -36,7 +36,7 @@
     "testMatch": [
       "**/tests/**/*.test.js"
     ],
-    "setupFilesAfterFramework": [
+    "setupFiles": [
       "./tests/setup.js"
     ],
     "collectCoverageFrom": [

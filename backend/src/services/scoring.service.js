@@ -136,5 +136,7 @@ module.exports = {
   getRandomRetryKey,
   SCORE_MAP,
   ACK_POOL,
+  ACK_COUNTS,
+  RETRY_COUNT,
   CLARIFICATION_KEYWORDS,
 };
