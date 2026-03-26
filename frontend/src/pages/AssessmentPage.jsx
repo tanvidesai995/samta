@@ -73,7 +73,8 @@ export function AssessmentPage() {
     ? statusMap.processing
     : statusMap.waiting;
 
-  const progressPct = (questionIndex / totalQuestions) * 100;
+  const displayQuestionNumber = totalQuestions > 0 ? Math.min(questionIndex + 1, totalQuestions) : 0;
+  const progressPct = totalQuestions > 0 ? (displayQuestionNumber / totalQuestions) * 100 : 0;
 
   const handleTextSubmit = (e) => {
     e.preventDefault();
@@ -99,7 +100,7 @@ export function AssessmentPage() {
         />
       </div>
       <span className="fixed top-3.5 right-5 text-xs text-white/60 font-medium tracking-widest">
-        {questionIndex} / {totalQuestions}
+        {displayQuestionNumber} / {totalQuestions}
       </span>
 
       {/* Central content */}
