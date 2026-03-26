@@ -20,7 +20,9 @@ const PAGE_SIZE = 20;
 async function listSessions(req, res, next) {
   try {
     const page = Math.max(1, parseInt(req.query.page, 10) || 1);
-    const limit = Math.max(1, parseInt(req.query.limit, 10) || PAGE_SIZE);
+    const MAX_PAGE_SIZE = 100;
+    const parsedLimit = parseInt(req.query.limit, 10) || PAGE_SIZE;
+    const limit = Math.min(MAX_PAGE_SIZE, Math.max(1, parsedLimit));
     const skip = (page - 1) * limit;
 
     const [sessions, total] = await Promise.all([

@@ -153,6 +153,16 @@ describe('GET /api/admin/sessions', () => {
     expect(res.body.pagination.total).toBeDefined();
   });
 
+
+  it('caps oversized limit values to 100', async () => {
+    const res = await request(app)
+      .get('/api/admin/sessions?page=1&limit=9999')
+      .set('Authorization', `Bearer ${ADMIN_TOKEN}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.pagination.limit).toBe(100);
+  });
+
   it('session list entries contain uid but not name', async () => {
     const res = await request(app)
       .get('/api/admin/sessions')
