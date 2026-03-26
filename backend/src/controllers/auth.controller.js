@@ -35,6 +35,7 @@ async function register(req, res, next) {
     return res.status(201).json({
       success: true,
       message: `Registration successful. Your login ID is ${user.uid} — save this, you will need it to log in.`,
+      user,
       uid: user.uid,
       name: user.name,
       token,
@@ -69,6 +70,7 @@ async function login(req, res, next) {
 
     return res.status(200).json({
       success: true,
+      user,
       uid: user.uid,
       name: user.name,
       token,

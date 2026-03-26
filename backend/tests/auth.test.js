@@ -41,6 +41,7 @@ jest.mock('@prisma/client', () => {
           id: mockUser.id,
           uid: mockUser.uid,
           name: mockUser.name,
+          role: mockUser.role,
           createdAt: mockUser.createdAt,
         }),
         findUnique: jest.fn().mockImplementation(({ where }) => {
@@ -74,6 +75,23 @@ describe('POST /api/auth/register', () => {
     expect(res.body.uid).toMatch(/^SAMTA-[A-Z0-9]{4}$/);
     expect(res.body.token).toBeDefined();
     expect(res.body.name).toBe('Test User');
+  });
+
+  it('register returns full safe user payload including role', async () => {
+    const res = await request(app).post('/api/auth/register').send({
+      name: 'Test User',
+      password: 'password123',
+    });
+
+    expect(res.status).toBe(201);
+    expect(res.body.user).toEqual(
+      expect.objectContaining({
+        id: expect.any(String),
+        uid: expect.stringMatching(/^SAMTA-[A-Z0-9]{4}$/),
+        name: 'Test User',
+        role: 'user',
+      })
+    );
   });
 
   it('should reject registration with missing name', async () => {
@@ -121,6 +139,23 @@ describe('POST /api/auth/login', () => {
     expect(res.body.token).toBeDefined();
     expect(res.body.uid).toBe('SAMTA-TEST');
     expect(res.body.name).toBe('Test User');
+  });
+
+  it('login returns full safe user payload including role', async () => {
+    const res = await request(app).post('/api/auth/login').send({
+      uid: 'SAMTA-TEST',
+      password: 'password123',
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.body.user).toEqual(
+      expect.objectContaining({
+        id: expect.any(String),
+        uid: 'SAMTA-TEST',
+        name: 'Test User',
+        role: 'user',
+      })
+    );
   });
 
   it('should return 401 for non-existent UID', async () => {
