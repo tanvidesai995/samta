@@ -120,6 +120,7 @@ function makeToken(userId = 'user-uuid-1', uid = 'SAMTA-TEST', role = 'user') {
 
 const VALID_TOKEN = makeToken();
 const ADMIN_TOKEN = makeToken('admin-uuid', 'SAMTA-ADMIN', 'admin');
+const VALID_WAV_BUFFER = Buffer.from('RIFFxxxxWAVE', 'ascii');
 
 // ─── Setup mocks ──────────────────────────────────────────────────────────────
 beforeEach(() => {
@@ -187,7 +188,7 @@ describe('POST /api/sessions/:id/turn', () => {
     const res = await request(app)
       .post('/api/sessions/session-uuid-1/turn')
       .set('Authorization', `Bearer ${VALID_TOKEN}`)
-      .attach('audio', Buffer.from('fake-wav-data'), { filename: 'response.wav', contentType: 'audio/wav' })
+      .attach('audio', VALID_WAV_BUFFER, { filename: 'response.wav', contentType: 'audio/wav' })
       .field('language', 'en');
 
     expect(res.status).toBe(200);
@@ -214,7 +215,7 @@ describe('POST /api/sessions/:id/turn', () => {
     const res = await request(app)
       .post('/api/sessions/session-uuid-1/turn')
       .set('Authorization', `Bearer ${VALID_TOKEN}`)
-      .attach('audio', Buffer.from('fake-wav-data'), { filename: 'response.wav', contentType: 'audio/wav' })
+      .attach('audio', VALID_WAV_BUFFER, { filename: 'response.wav', contentType: 'audio/wav' })
       .field('language', 'en');
 
     expect(res.status).toBe(200);
@@ -237,7 +238,7 @@ describe('POST /api/sessions/:id/turn', () => {
     const res = await request(app)
       .post('/api/sessions/session-uuid-1/turn')
       .set('Authorization', `Bearer ${VALID_TOKEN}`)
-      .attach('audio', Buffer.from('fake-wav-data'), { filename: 'response.wav', contentType: 'audio/wav' })
+      .attach('audio', VALID_WAV_BUFFER, { filename: 'response.wav', contentType: 'audio/wav' })
       .field('language', 'en');
 
     expect(res.status).toBe(200);
@@ -272,7 +273,7 @@ describe('POST /api/sessions/:id/turn', () => {
     const res = await request(app)
       .post('/api/sessions/session-uuid-1/turn')
       .set('Authorization', `Bearer ${VALID_TOKEN}`)
-      .attach('audio', Buffer.from('fake-wav-data'), { filename: 'response.wav', contentType: 'audio/wav' })
+      .attach('audio', VALID_WAV_BUFFER, { filename: 'response.wav', contentType: 'audio/wav' })
       .field('language', 'en');
 
     expect(res.status).toBe(200);
@@ -331,17 +332,41 @@ describe('POST /api/sessions/:id/turn', () => {
   it('returns 401 without JWT', async () => {
     const res = await request(app)
       .post('/api/sessions/session-uuid-1/turn')
-      .attach('audio', Buffer.from('fake-wav-data'), { filename: 'response.wav', contentType: 'audio/wav' })
+      .attach('audio', VALID_WAV_BUFFER, { filename: 'response.wav', contentType: 'audio/wav' })
       .field('language', 'en');
 
     expect(res.status).toBe(401);
+  });
+
+  it('rejects mislabeled non-wav uploads on session turn', async () => {
+    const { PrismaClient } = require('@prisma/client');
+    const mockPrisma = new PrismaClient();
+    mockPrisma.session.findUnique.mockResolvedValueOnce({
+      id: 'session-uuid-1',
+      userId: 'user-uuid-1',
+      language: 'en',
+      status: 'IN_PROGRESS',
+      currentQuestionIndex: 0,
+    });
+
+    const res = await request(app)
+      .post('/api/sessions/session-uuid-1/turn')
+      .set('Authorization', `Bearer ${VALID_TOKEN}`)
+      .attach('audio', Buffer.from('not-a-real-wav'), {
+        filename: 'response.wav',
+        contentType: 'audio/wav',
+      })
+      .field('language', 'en');
+
+    expect(res.status).toBe(422);
+    expect(res.body.message).toMatch(/wav/i);
   });
 
   it('returns 403 if session belongs to another user', async () => {
     const res = await request(app)
       .post('/api/sessions/other-user-session/turn')
       .set('Authorization', `Bearer ${VALID_TOKEN}`)
-      .attach('audio', Buffer.from('fake-wav-data'), { filename: 'response.wav', contentType: 'audio/wav' })
+      .attach('audio', VALID_WAV_BUFFER, { filename: 'response.wav', contentType: 'audio/wav' })
       .field('language', 'en');
 
     expect(res.status).toBe(403);
@@ -374,7 +399,7 @@ describe('POST /api/sessions/:id/turn', () => {
     const res = await request(app)
       .post('/api/sessions/session-uuid-1/turn')
       .set('Authorization', `Bearer ${VALID_TOKEN}`)
-      .attach('audio', Buffer.from('fake-wav-data'), { filename: 'response.wav', contentType: 'audio/wav' })
+      .attach('audio', VALID_WAV_BUFFER, { filename: 'response.wav', contentType: 'audio/wav' })
       .field('language', 'en');
 
     expect(res.status).toBe(422);
@@ -385,7 +410,7 @@ describe('POST /api/sessions/:id/turn', () => {
     const res = await request(app)
       .post('/api/sessions/nonexistent-session/turn')
       .set('Authorization', `Bearer ${VALID_TOKEN}`)
-      .attach('audio', Buffer.from('fake-wav-data'), { filename: 'response.wav', contentType: 'audio/wav' })
+      .attach('audio', VALID_WAV_BUFFER, { filename: 'response.wav', contentType: 'audio/wav' })
       .field('language', 'en');
 
     expect(res.status).toBe(404);

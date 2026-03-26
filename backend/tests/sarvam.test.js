@@ -14,6 +14,8 @@
 require('./setup');
 
 const sarvamService = require('../src/services/sarvam.service');
+const jwt = require('jsonwebtoken');
+const request = require('supertest');
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -37,6 +39,14 @@ function mockFetchError(status, errorMessage) {
 afterEach(() => {
   jest.restoreAllMocks();
 });
+
+function makeToken(userId = 'user-uuid-1', uid = 'SAMTA-TEST', role = 'user') {
+  return jwt.sign(
+    { sub: userId, uid, name: 'Test User', role },
+    process.env.JWT_SECRET,
+    { expiresIn: '1h' }
+  );
+}
 
 // ─── TTS tests ────────────────────────────────────────────────────────────────
 
@@ -231,5 +241,30 @@ describe('uid.generator', () => {
     const uid = await generateUniqueUID(mockPrisma);
     expect(uid).toMatch(/^SAMTA-[A-Z0-9]{4}$/);
     expect(mockPrisma.user.findUnique).toHaveBeenCalledTimes(3);
+  });
+});
+
+describe('POST /api/sarvam/stt', () => {
+  it('rejects mislabeled non-wav uploads on sarvam stt', async () => {
+    let app;
+
+    jest.isolateModules(() => {
+      jest.doMock('../src/services/sarvam.service', () => ({
+        speechToText: jest.fn().mockResolvedValue({ transcript: 'sometimes', confidence: null }),
+      }));
+      app = require('../src/app');
+    });
+
+    const res = await request(app)
+      .post('/api/sarvam/stt')
+      .set('Authorization', `Bearer ${makeToken()}`)
+      .attach('audio', Buffer.from('not-a-real-wav'), {
+        filename: 'response.wav',
+        contentType: 'audio/wav',
+      })
+      .field('language', 'en');
+
+    expect(res.status).toBe(422);
+    expect(res.body.message).toMatch(/wav/i);
   });
 });
