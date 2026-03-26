@@ -59,7 +59,7 @@ export function AuthProvider({ children }) {
           setUser(normalizeUser(data.user ?? data));
           setToken(storedToken);
         } catch {
-          // Token is invalid or expired ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â clean up
+          // Token is invalid or expired. Clean up.
           localStorage.removeItem('samta_token');
         }
       }
@@ -103,7 +103,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   /**
-   * Log out ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â clears all auth state and localStorage.
+   * Log out clears all auth state and localStorage.
    */
   const logout = useCallback(() => {
     setUser(null);

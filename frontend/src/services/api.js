@@ -48,7 +48,7 @@ async function apiFetch(endpoint, options = {}) {
   return data;
 }
 
-// â”€â”€â”€ Auth â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Auth
 
 /**
  * Registers a new participant.
@@ -130,7 +130,7 @@ export async function getMe() {
   return apiFetch('/auth/me');
 }
 
-// â”€â”€â”€ Sarvam TTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Sarvam TTS
 
 /**
  * Converts text to speech via the backend Sarvam TTS proxy.
@@ -159,7 +159,7 @@ export async function textToSpeech(text, language = 'en') {
   return response.blob();
 }
 
-// â”€â”€â”€ Sarvam STT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Sarvam STT
 
 /**
  * Transcribes a WAV audio blob via the backend Sarvam STT proxy.
@@ -179,7 +179,7 @@ export async function speechToText(audioBlob, language = 'en') {
     method: 'POST',
     headers: {
       ...(token && { Authorization: `Bearer ${token}` }),
-      // Note: Do NOT set Content-Type here â€” browser sets it automatically
+      // Note: Do NOT set Content-Type here. Browser sets it automatically.
       // with the correct multipart boundary for FormData
     },
     body: formData,
@@ -193,7 +193,7 @@ export async function speechToText(audioBlob, language = 'en') {
   return response.json();
 }
 
-// â”€â”€â”€ Session â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Session
 
 /**
  * Creates a new PSS-10 assessment session.
@@ -212,7 +212,7 @@ export async function createSession(language) {
 /**
  * Submits one turn (audio or text) and receives the response prompt.
  * For audio turns, pass audioBlob and leave text null.
- * For text turns, pass text (0â€“4) and leave audioBlob null.
+ * For text turns, pass text (0-4) and leave audioBlob null.
  *
  * @param {string} sessionId
  * @param {Blob|null} audioBlob - WAV audio blob from MediaRecorder, or null for text turn
@@ -232,7 +232,7 @@ export async function submitTurn(sessionId, audioBlob, language, text = null) {
   const formData = new FormData();
   formData.append('audio', audioBlob, 'response.wav');
   formData.append('language', language);
-  // skipContentType: true â€” browser sets multipart boundary automatically
+  // skipContentType: true. Browser sets multipart boundary automatically.
   return apiFetch(`/sessions/${sessionId}/turn`, {
     method: 'POST',
     body: formData,
@@ -260,7 +260,7 @@ export async function abandonSession(sessionId) {
   return apiFetch(`/sessions/${sessionId}/abandon`, { method: 'PATCH' });
 }
 
-// â”€â”€â”€ Admin â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Admin
 
 /**
  * Fetches paginated session list (admin only).
@@ -284,7 +284,7 @@ export async function adminGetSession(sessionId) {
 
 /**
  * Triggers a CSV download of all completed sessions (admin only).
- * Returns void â€” triggers browser file download directly.
+ * Returns void. Triggers browser file download directly.
  */
 export async function adminExportCsv() {
   const token = localStorage.getItem('samta_token');
