@@ -4,7 +4,7 @@
  * Global authentication state management using React Context.
  *
  * Provides:
- *   - user: current authenticated user ({ id, uid, name }) or null
+ *   - user: current authenticated user ({ id, uid, name, role }) or null
  *   - token: JWT string or null
  *   - language: current assessment language ('en' | 'hi')
  *   - isLoading: true while restoring session from localStorage
@@ -47,10 +47,10 @@ export function AuthProvider({ children }) {
       if (storedToken) {
         try {
           const data = await api.getMe();
-          setUser(data.user);
+          setUser(data.user ?? data);
           setToken(storedToken);
         } catch {
-          // Token is invalid or expired — clean up
+          // Token is invalid or expired â€” clean up
           localStorage.removeItem('samta_token');
         }
       }
@@ -65,7 +65,12 @@ export function AuthProvider({ children }) {
    * Persists auth state after successful login or register.
    */
   function persistAuth(userData, jwtToken) {
-    setUser(userData);
+    setUser({
+      id: userData.id,
+      uid: userData.uid,
+      name: userData.name,
+      role: userData.role,
+    });
     setToken(jwtToken);
     localStorage.setItem('samta_token', jwtToken);
   }
@@ -77,7 +82,7 @@ export function AuthProvider({ children }) {
    */
   const loginUser = useCallback(async (uid, password) => {
     const data = await api.login({ uid, password });
-    persistAuth({ uid: data.uid, name: data.name }, data.token);
+    persistAuth(data.user ?? data, data.token);
     return data;
   }, []);
 
@@ -89,12 +94,12 @@ export function AuthProvider({ children }) {
    */
   const registerUser = useCallback(async (name, password) => {
     const data = await api.register({ name, password });
-    persistAuth({ uid: data.uid, name: data.name }, data.token);
+    persistAuth(data.user ?? data, data.token);
     return data;
   }, []);
 
   /**
-   * Log out — clears all auth state and localStorage.
+   * Log out â€” clears all auth state and localStorage.
    */
   const logout = useCallback(() => {
     setUser(null);

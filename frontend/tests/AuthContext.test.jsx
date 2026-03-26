@@ -17,7 +17,6 @@ import { render, screen, act, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { AuthProvider, useAuth } from '../src/context/AuthContext';
 
-// ─── Mock the API service ─────────────────────────────────────────────────────
 vi.mock('../src/services/api', () => ({
   login: vi.fn(),
   register: vi.fn(),
@@ -26,7 +25,6 @@ vi.mock('../src/services/api', () => ({
 
 import * as api from '../src/services/api';
 
-// Helper component to expose context values for testing
 function TestConsumer({ onRender }) {
   const auth = useAuth();
   onRender(auth);
@@ -45,7 +43,6 @@ describe('AuthContext', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
-    // Default: getMe returns null (no active session)
     api.getMe.mockRejectedValue(new Error('No token'));
   });
 
@@ -62,10 +59,12 @@ describe('AuthContext', () => {
     expect(capturedAuth.token).toBeNull();
   });
 
-  it('login() sets user, token, and persists to localStorage', async () => {
+  it('login() stores user id and role in auth state', async () => {
     api.login.mockResolvedValueOnce({
-      uid: 'SAMTA-TEST',
-      name: 'Test User',
+      id: 'admin-1',
+      uid: 'SAMTA-ADMIN',
+      name: 'Admin User',
+      role: 'admin',
       token: 'jwt-token-123',
     });
 
@@ -75,19 +74,25 @@ describe('AuthContext', () => {
     await waitFor(() => expect(capturedAuth.isLoading).toBe(false));
 
     await act(async () => {
-      await capturedAuth.login('SAMTA-TEST', 'password123');
+      await capturedAuth.login('SAMTA-ADMIN', 'password123');
     });
 
     expect(capturedAuth.isAuthenticated).toBe(true);
-    expect(capturedAuth.user?.uid).toBe('SAMTA-TEST');
-    expect(capturedAuth.user?.name).toBe('Test User');
+    expect(capturedAuth.user).toEqual({
+      id: 'admin-1',
+      uid: 'SAMTA-ADMIN',
+      name: 'Admin User',
+      role: 'admin',
+    });
     expect(localStorage.getItem('samta_token')).toBe('jwt-token-123');
   });
 
-  it('register() sets user and returns uid', async () => {
+  it('register() stores user id and role in auth state', async () => {
     api.register.mockResolvedValueOnce({
+      id: 'user-2',
       uid: 'SAMTA-NEW1',
       name: 'New User',
+      role: 'user',
       token: 'new-jwt-token',
       message: 'Registration successful',
     });
@@ -104,6 +109,12 @@ describe('AuthContext', () => {
 
     expect(result.uid).toBe('SAMTA-NEW1');
     expect(capturedAuth.isAuthenticated).toBe(true);
+    expect(capturedAuth.user).toEqual({
+      id: 'user-2',
+      uid: 'SAMTA-NEW1',
+      name: 'New User',
+      role: 'user',
+    });
     expect(localStorage.getItem('samta_token')).toBe('new-jwt-token');
   });
 
@@ -149,13 +160,12 @@ describe('AuthContext', () => {
   });
 
   it('restores session from localStorage on mount if token is valid', async () => {
-    // Pre-populate localStorage as if user was previously logged in
     localStorage.setItem('samta_token', 'existing-token');
     localStorage.setItem('samta_language', 'hi');
 
     api.getMe.mockResolvedValueOnce({
       success: true,
-      user: { id: 'uuid-1', uid: 'SAMTA-TEST', name: 'Returning User' },
+      user: { id: 'uuid-1', uid: 'SAMTA-TEST', name: 'Returning User', role: 'user' },
     });
 
     let capturedAuth;
@@ -173,7 +183,6 @@ describe('AuthContext', () => {
   it('clears invalid token on session restoration failure', async () => {
     localStorage.setItem('samta_token', 'expired-token');
     api.getMe.mockRejectedValueOnce(new Error('Token expired'));
-
     let capturedAuth;
     renderWithAuth((auth) => { capturedAuth = auth; });
 

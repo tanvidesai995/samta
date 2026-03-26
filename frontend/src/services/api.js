@@ -48,7 +48,7 @@ async function apiFetch(endpoint, options = {}) {
   return data;
 }
 
-// ─── Auth ─────────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Auth â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 /**
  * Registers a new participant.
@@ -58,11 +58,51 @@ async function apiFetch(endpoint, options = {}) {
  * @param {string} params.password
  * @returns {Promise<{ success, uid, name, token, message }>}
  */
+function decodeJwtPayload(token) {
+  if (typeof token !== 'string') {
+    return null;
+  }
+
+  const parts = token.split('.');
+  if (parts.length < 2) {
+    return null;
+  }
+
+  try {
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+    return JSON.parse(atob(padded));
+  } catch {
+    return null;
+  }
+}
+
+function normalizeAuthResponse(data) {
+  if (data?.user) {
+    return data;
+  }
+
+  const payload = decodeJwtPayload(data?.token);
+  if (!payload) {
+    return data;
+  }
+
+  return {
+    ...data,
+    user: {
+      id: payload.sub ?? payload.id,
+      uid: data.uid ?? payload.uid,
+      name: data.name ?? payload.name,
+      role: payload.role ?? 'user',
+    },
+  };
+}
+
 export async function register({ name, password }) {
-  return apiFetch('/auth/register', {
+  return normalizeAuthResponse(await apiFetch('/auth/register', {
     method: 'POST',
     body: JSON.stringify({ name, password }),
-  });
+  }));
 }
 
 /**
@@ -74,10 +114,10 @@ export async function register({ name, password }) {
  * @returns {Promise<{ success, uid, name, token }>}
  */
 export async function login({ uid, password }) {
-  return apiFetch('/auth/login', {
+  return normalizeAuthResponse(await apiFetch('/auth/login', {
     method: 'POST',
     body: JSON.stringify({ uid, password }),
-  });
+  }));
 }
 
 /**
@@ -90,7 +130,7 @@ export async function getMe() {
   return apiFetch('/auth/me');
 }
 
-// ─── Sarvam TTS ───────────────────────────────────────────────────────────────
+// â”€â”€â”€ Sarvam TTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 /**
  * Converts text to speech via the backend Sarvam TTS proxy.
@@ -119,7 +159,7 @@ export async function textToSpeech(text, language = 'en') {
   return response.blob();
 }
 
-// ─── Sarvam STT ───────────────────────────────────────────────────────────────
+// â”€â”€â”€ Sarvam STT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 /**
  * Transcribes a WAV audio blob via the backend Sarvam STT proxy.
@@ -139,7 +179,7 @@ export async function speechToText(audioBlob, language = 'en') {
     method: 'POST',
     headers: {
       ...(token && { Authorization: `Bearer ${token}` }),
-      // Note: Do NOT set Content-Type here — browser sets it automatically
+      // Note: Do NOT set Content-Type here â€” browser sets it automatically
       // with the correct multipart boundary for FormData
     },
     body: formData,
@@ -153,7 +193,7 @@ export async function speechToText(audioBlob, language = 'en') {
   return response.json();
 }
 
-// ─── Session ──────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Session â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 /**
  * Creates a new PSS-10 assessment session.
@@ -172,7 +212,7 @@ export async function createSession(language) {
 /**
  * Submits one turn (audio or text) and receives the response prompt.
  * For audio turns, pass audioBlob and leave text null.
- * For text turns, pass text (0–4) and leave audioBlob null.
+ * For text turns, pass text (0â€“4) and leave audioBlob null.
  *
  * @param {string} sessionId
  * @param {Blob|null} audioBlob - WAV audio blob from MediaRecorder, or null for text turn
@@ -192,7 +232,7 @@ export async function submitTurn(sessionId, audioBlob, language, text = null) {
   const formData = new FormData();
   formData.append('audio', audioBlob, 'response.wav');
   formData.append('language', language);
-  // skipContentType: true — browser sets multipart boundary automatically
+  // skipContentType: true â€” browser sets multipart boundary automatically
   return apiFetch(`/sessions/${sessionId}/turn`, {
     method: 'POST',
     body: formData,
@@ -220,7 +260,7 @@ export async function abandonSession(sessionId) {
   return apiFetch(`/sessions/${sessionId}/abandon`, { method: 'PATCH' });
 }
 
-// ─── Admin ────────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Admin â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 /**
  * Fetches paginated session list (admin only).
@@ -244,7 +284,7 @@ export async function adminGetSession(sessionId) {
 
 /**
  * Triggers a CSV download of all completed sessions (admin only).
- * Returns void — triggers browser file download directly.
+ * Returns void â€” triggers browser file download directly.
  */
 export async function adminExportCsv() {
   const token = localStorage.getItem('samta_token');
@@ -260,4 +300,3 @@ export async function adminExportCsv() {
   a.click();
   URL.revokeObjectURL(url);
 }
-
