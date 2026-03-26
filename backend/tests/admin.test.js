@@ -36,18 +36,35 @@ jest.mock('@prisma/client', () => {
     ],
   };
 
+  const mockPrisma = {
+    session: {
+      findMany: jest.fn().mockResolvedValue([mockSession]),
+      findUnique: jest.fn().mockImplementation(({ where }) => {
+        if (where.id === 'session-uuid-admin-1') return Promise.resolve(mockSession);
+        return Promise.resolve(null);
+      }),
+      count: jest.fn().mockResolvedValue(1),
+    },
+    user: {
+      findUnique: jest.fn().mockImplementation(({ where }) => {
+        if (where.id === 'admin-uuid') {
+          return Promise.resolve({
+            id: 'admin-uuid',
+            role: 'admin',
+          });
+        }
+
+        return Promise.resolve({
+          id: where.id,
+          role: 'user',
+        });
+      }),
+    },
+    $disconnect: jest.fn(),
+  };
+
   return {
-    PrismaClient: jest.fn().mockImplementation(() => ({
-      session: {
-        findMany: jest.fn().mockResolvedValue([mockSession]),
-        findUnique: jest.fn().mockImplementation(({ where }) => {
-          if (where.id === 'session-uuid-admin-1') return Promise.resolve(mockSession);
-          return Promise.resolve(null);
-        }),
-        count: jest.fn().mockResolvedValue(1),
-      },
-      $disconnect: jest.fn(),
-    })),
+    PrismaClient: jest.fn().mockImplementation(() => mockPrisma),
   };
 });
 
@@ -82,6 +99,33 @@ describe('GET /api/admin/sessions', () => {
     expect(res.status).toBe(403);
     expect(res.body.success).toBe(false);
     expect(res.body.message).toBe('Admin access required');
+  });
+
+  it('returns 403 when token says admin but database role is user', async () => {
+    const { PrismaClient } = require('@prisma/client');
+    const mockPrisma = new PrismaClient();
+    mockPrisma.user.findUnique.mockResolvedValueOnce({
+      id: 'admin-uuid',
+      role: 'user',
+    });
+
+    const res = await request(app)
+      .get('/api/admin/sessions')
+      .set('Authorization', `Bearer ${ADMIN_TOKEN}`);
+
+    expect(res.status).toBe(403);
+  });
+
+  it('returns 403 when token user no longer exists', async () => {
+    const { PrismaClient } = require('@prisma/client');
+    const mockPrisma = new PrismaClient();
+    mockPrisma.user.findUnique.mockResolvedValueOnce(null);
+
+    const res = await request(app)
+      .get('/api/admin/sessions')
+      .set('Authorization', `Bearer ${ADMIN_TOKEN}`);
+
+    expect(res.status).toBe(403);
   });
 
   it('returns 200 with session list for admin JWT', async () => {
