@@ -9,6 +9,7 @@
  */
 
 const sarvamService = require('../services/sarvam.service');
+const { assertWavBuffer } = require('../utils/audioValidation');
 
 /**
  * POST /api/sarvam/tts
@@ -89,6 +90,8 @@ async function stt(req, res, next) {
         message: "language must be 'en' or 'hi'",
       });
     }
+
+    assertWavBuffer(req.file.buffer);
 
     // req.file.buffer contains the uploaded WAV audio
     const result = await sarvamService.speechToText(req.file.buffer, language);

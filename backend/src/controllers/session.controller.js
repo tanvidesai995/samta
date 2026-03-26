@@ -12,6 +12,7 @@ const { PrismaClient } = require('@prisma/client');
 const sarvamService = require('../services/sarvam.service');
 const orchestrator = require('../services/orchestrator.service');
 const { applyReverseScore } = require('../services/scoring.service');
+const { assertWavBuffer } = require('../utils/audioValidation');
 
 const prisma = new PrismaClient();
 
@@ -120,6 +121,7 @@ async function submitTurn(req, res, next) {
     // Get transcript: from STT (audio) or directly from text input
     let transcript;
     if (req.file) {
+      assertWavBuffer(req.file.buffer);
       const { transcript: sttTranscript } = await sarvamService.speechToText(req.file.buffer, language);
       transcript = sttTranscript || '';
     } else {

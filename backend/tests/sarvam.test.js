@@ -13,7 +13,20 @@
 
 require('./setup');
 
+const request = require('supertest');
+const jwt = require('jsonwebtoken');
 const sarvamService = require('../src/services/sarvam.service');
+const app = require('../src/app');
+
+function makeToken(userId = 'user-uuid-1', uid = 'SAMTA-TEST', role = 'user') {
+  return jwt.sign(
+    { sub: userId, uid, name: 'Test User', role },
+    process.env.JWT_SECRET,
+    { expiresIn: '1h' }
+  );
+}
+
+const VALID_TOKEN = makeToken();
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -172,6 +185,25 @@ describe('sarvamService.speechToText', () => {
 });
 
 // ─── Language code helper ─────────────────────────────────────────────────────
+
+describe('POST /api/sarvam/stt', () => {
+  it('rejects mislabeled non-wav uploads', async () => {
+    const speechToTextSpy = jest.spyOn(sarvamService, 'speechToText');
+
+    const res = await request(app)
+      .post('/api/sarvam/stt')
+      .set('Authorization', `Bearer ${VALID_TOKEN}`)
+      .attach('audio', Buffer.from('not-a-real-wav'), {
+        filename: 'response.wav',
+        contentType: 'audio/wav',
+      })
+      .field('language', 'en');
+
+    expect(res.status).toBe(422);
+    expect(res.body.message).toMatch(/wav/i);
+    expect(speechToTextSpy).not.toHaveBeenCalled();
+  });
+});
 
 describe('sarvamService.getLanguageCode', () => {
   it('returns en-IN for English', () => {
