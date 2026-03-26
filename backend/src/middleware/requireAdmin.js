@@ -14,16 +14,20 @@ async function requireAdmin(req, res, next) {
     return res.status(403).json({ success: false, message: 'Admin access required' });
   }
 
-  const currentUser = await prisma.user.findUnique({
-    where: { id: req.user.id },
-    select: { id: true, role: true },
-  });
+  try {
+    const currentUser = await prisma.user.findUnique({
+      where: { id: req.user.id },
+      select: { id: true, role: true },
+    });
 
-  if (!currentUser || currentUser.role !== 'admin') {
-    return res.status(403).json({ success: false, message: 'Admin access required' });
+    if (!currentUser || currentUser.role !== 'admin') {
+      return res.status(403).json({ success: false, message: 'Admin access required' });
+    }
+
+    next();
+  } catch (error) {
+    next(error);
   }
-
-  next();
 }
 
 module.exports = requireAdmin;

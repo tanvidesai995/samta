@@ -128,6 +128,19 @@ describe('GET /api/admin/sessions', () => {
     expect(res.status).toBe(403);
   });
 
+  it('returns 500 when live admin lookup fails', async () => {
+    const { PrismaClient } = require('@prisma/client');
+    const mockPrisma = new PrismaClient();
+    mockPrisma.user.findUnique.mockRejectedValueOnce(new Error('database unavailable'));
+
+    const res = await request(app)
+      .get('/api/admin/sessions')
+      .set('Authorization', `Bearer ${ADMIN_TOKEN}`);
+
+    expect(res.status).toBe(500);
+    expect(res.body.success).toBe(false);
+  });
+
   it('returns 200 with session list for admin JWT', async () => {
     const res = await request(app)
       .get('/api/admin/sessions')
