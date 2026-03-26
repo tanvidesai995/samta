@@ -48,8 +48,10 @@ const mockMediaRecorder = {
   ondataavailable: null,
   onstop: null,
 };
+let lastMediaRecorderOptions = null;
 
-global.MediaRecorder = vi.fn().mockImplementation(() => {
+global.MediaRecorder = vi.fn().mockImplementation((stream, options) => {
+  lastMediaRecorderOptions = options || null;
   mockMediaRecorder.state = 'recording';
   mockMediaRecorder.start = vi.fn().mockImplementation(() => {
     mockMediaRecorder.state = 'recording';
@@ -60,6 +62,7 @@ global.MediaRecorder = vi.fn().mockImplementation(() => {
   });
   return mockMediaRecorder;
 });
+global.MediaRecorder.isTypeSupported = vi.fn().mockReturnValue(true);
 
 // ─── Mock navigator.mediaDevices ─────────────────────────────────────────────
 const mockStream = {
@@ -103,6 +106,8 @@ function makeSubmitTurnResponse(overrides = {}) {
 beforeEach(() => {
   vi.clearAllMocks();
   mockMediaRecorder.state = 'inactive';
+  lastMediaRecorderOptions = null;
+  global.MediaRecorder.isTypeSupported.mockReturnValue(true);
 });
 
 afterEach(() => {
@@ -129,6 +134,37 @@ describe('useAssessmentSession — initial state', () => {
 // ─── startSession ─────────────────────────────────────────────────────────────
 
 describe('useAssessmentSession — startSession', () => {
+  it('shows an error when browser cannot record true wav', async () => {
+    createSession.mockResolvedValue(makeCreateSessionResponse());
+    global.MediaRecorder.isTypeSupported.mockReturnValue(false);
+
+    const { result } = renderHook(() => useAssessmentSession(), { wrapper });
+
+    await act(async () => {
+      await result.current.startSession();
+    });
+
+    expect(result.current.error).toMatch(/browser.*wav/i);
+    expect(submitTurn).not.toHaveBeenCalled();
+  });
+
+  it('uses the supported recorder MIME type when recording is allowed', async () => {
+    createSession.mockResolvedValue(makeCreateSessionResponse());
+    global.MediaRecorder.isTypeSupported.mockImplementation((mime) => mime === 'audio/wave');
+
+    const { result } = renderHook(() => useAssessmentSession(), { wrapper });
+
+    await act(async () => {
+      await result.current.startSession();
+    });
+
+    expect(global.MediaRecorder).toHaveBeenCalledWith(
+      expect.any(Object),
+      expect.objectContaining({ mimeType: 'audio/wave' })
+    );
+    expect(lastMediaRecorderOptions).toEqual({ mimeType: 'audio/wave' });
+  });
+
   it('calls createSession API with the correct language', async () => {
     createSession.mockResolvedValue(makeCreateSessionResponse());
 
