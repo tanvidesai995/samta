@@ -2,13 +2,27 @@
  * src/middleware/requireAdmin.js
  *
  * Guards admin-only routes. Must be applied after the authenticate middleware.
- * Returns 403 if the authenticated user does not have the 'admin' role.
+ * Returns 403 if the authenticated user is not an active admin in the database.
  */
 
-function requireAdmin(req, res, next) {
-  if (!req.user || req.user.role !== 'admin') {
+const { PrismaClient } = require('@prisma/client');
+
+const prisma = new PrismaClient();
+
+async function requireAdmin(req, res, next) {
+  if (!req.user?.id) {
     return res.status(403).json({ success: false, message: 'Admin access required' });
   }
+
+  const currentUser = await prisma.user.findUnique({
+    where: { id: req.user.id },
+    select: { id: true, role: true },
+  });
+
+  if (!currentUser || currentUser.role !== 'admin') {
+    return res.status(403).json({ success: false, message: 'Admin access required' });
+  }
+
   next();
 }
 
