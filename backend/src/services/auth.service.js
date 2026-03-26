@@ -60,10 +60,12 @@ async function register({ name, password }) {
     },
   });
 
-  // Issue JWT for immediate login after registration
-  const token = signToken(user);
+  const safeUser = toSafeUser(user);
 
-  return { user, token };
+  // Issue JWT for immediate login after registration
+  const token = signToken(safeUser);
+
+  return { user: safeUser, token };
 }
 
 /**
@@ -98,17 +100,20 @@ async function login({ uid, password }) {
     throw error;
   }
 
-  const safeUser = {
-    id: user.id,
-    uid: user.uid,
-    name: user.name,
-    role: user.role,
-    createdAt: user.createdAt,
-  };
+  const safeUser = toSafeUser(user);
 
   const token = signToken(safeUser);
 
   return { user: safeUser, token };
+}
+
+function toSafeUser(user) {
+  return {
+    id: user.id,
+    uid: user.uid,
+    name: user.name,
+    role: user.role,
+  };
 }
 
 /**
