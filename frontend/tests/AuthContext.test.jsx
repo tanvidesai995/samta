@@ -176,7 +176,12 @@ describe('AuthContext', () => {
       expect(capturedAuth.isAuthenticated).toBe(true);
     });
 
-    expect(capturedAuth.user?.uid).toBe('SAMTA-TEST');
+    expect(capturedAuth.user).toEqual({
+      id: 'uuid-1',
+      uid: 'SAMTA-TEST',
+      name: 'Returning User',
+      role: 'user',
+    });
     expect(capturedAuth.language).toBe('hi');
   });
 

@@ -24,6 +24,15 @@ import { DEFAULT_LANGUAGE } from '../constants/languages';
 
 const AuthContext = createContext(null);
 
+function normalizeUser(userData) {
+  return {
+    id: userData.id,
+    uid: userData.uid,
+    name: userData.name,
+    role: userData.role,
+  };
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
@@ -47,10 +56,10 @@ export function AuthProvider({ children }) {
       if (storedToken) {
         try {
           const data = await api.getMe();
-          setUser(data.user ?? data);
+          setUser(normalizeUser(data.user ?? data));
           setToken(storedToken);
         } catch {
-          // Token is invalid or expired â€” clean up
+          // Token is invalid or expired ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â clean up
           localStorage.removeItem('samta_token');
         }
       }
@@ -65,12 +74,7 @@ export function AuthProvider({ children }) {
    * Persists auth state after successful login or register.
    */
   function persistAuth(userData, jwtToken) {
-    setUser({
-      id: userData.id,
-      uid: userData.uid,
-      name: userData.name,
-      role: userData.role,
-    });
+    setUser(normalizeUser(userData));
     setToken(jwtToken);
     localStorage.setItem('samta_token', jwtToken);
   }
@@ -99,7 +103,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   /**
-   * Log out â€” clears all auth state and localStorage.
+   * Log out ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â clears all auth state and localStorage.
    */
   const logout = useCallback(() => {
     setUser(null);
