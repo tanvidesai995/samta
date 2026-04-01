@@ -15,6 +15,7 @@
 import { useState, useRef, useCallback } from 'react';
 import { createSession, submitTurn } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { getSupportedRecorderMimeType } from '../utils/mediaRecorder';
 
 export function useAssessmentSession() {
   const { language } = useAuth();
@@ -87,6 +88,7 @@ export function useAssessmentSession() {
    */
   const playAudioSequence = useCallback(
     async (sequence) => {
+      if (!Array.isArray(sequence)) return;
       for (const key of sequence) {
         await playAudioFile(key);
       }
@@ -141,7 +143,15 @@ export function useAssessmentSession() {
         textSubmittedRef.current = false;
 
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const mediaRecorder = new MediaRecorder(stream);
+        const selectedMimeType = getSupportedRecorderMimeType();
+        if (!selectedMimeType) {
+          stream.getTracks().forEach((track) => track.stop());
+          setError('This browser does not support audio recording. Please try Chrome or Safari.');
+          setIsListening(false);
+          return;
+        }
+
+        const mediaRecorder = new MediaRecorder(stream, { mimeType: selectedMimeType });
         mediaRecorderRef.current = mediaRecorder;
 
         mediaRecorder.ondataavailable = (e) => {
@@ -160,7 +170,7 @@ export function useAssessmentSession() {
             return;
           }
 
-          const blob = new Blob(chunksRef.current, { type: 'audio/wav' });
+          const blob = new Blob(chunksRef.current, { type: selectedMimeType });
           await handleTurn(currentSessionId, blob);
         };
 
