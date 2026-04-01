@@ -2,7 +2,7 @@
  * src/routes/session.routes.js
  *
  * Session lifecycle routes — all protected by JWT authentication.
- * Audio upload handled by multer with strict WAV-only filter (10MB max).
+ * Audio upload handled by multer (WAV and webm accepted, 10MB max).
  */
 
 const { Router } = require('express');
@@ -15,16 +15,20 @@ const router = Router();
 // All session routes require authentication
 router.use(authenticate);
 
-// Multer configuration — in-memory storage, WAV files only, 10MB limit
+// Multer configuration — in-memory storage, WAV + webm allowed, 10MB limit
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 10 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
-    const allowed = ['audio/wav', 'audio/wave', 'audio/x-wav'];
+    const allowed = [
+      'audio/wav', 'audio/wave', 'audio/x-wav',
+      'audio/webm', 'audio/webm;codecs=opus',
+      'audio/ogg', 'audio/ogg;codecs=opus',
+    ];
     if (allowed.includes(file.mimetype)) {
       cb(null, true);
     } else {
-      cb(new Error('WAV only'));
+      cb(new Error(`Unsupported audio format: ${file.mimetype}`));
     }
   },
 });
