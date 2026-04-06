@@ -144,7 +144,7 @@ describe('useAssessmentSession — startSession', () => {
       await result.current.startSession();
     });
 
-    expect(result.current.error).toMatch(/browser.*wav/i);
+    expect(result.current.error).toMatch(/does not support audio recording/i);
     expect(submitTurn).not.toHaveBeenCalled();
   });
 
