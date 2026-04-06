@@ -66,9 +66,20 @@ describe('AssessmentPage — progress bar', () => {
     expect(bar).not.toBeNull();
   });
 
-  it('shows correct question count', () => {
+  it('shows 1 / 10 when the first question is active', () => {
+    renderPage({ questionIndex: 0, totalQuestions: 10 });
+    expect(screen.getByText('1 / 10')).toBeTruthy();
+  });
+
+  it('shows correct question count using presentation indexing', () => {
     renderPage({ questionIndex: 5 });
-    expect(screen.getByText('5 / 10')).toBeTruthy();
+    expect(screen.getByText('6 / 10')).toBeTruthy();
+  });
+
+  it('sets progress bar width to 10% on the first question', () => {
+    renderPage({ questionIndex: 0, totalQuestions: 10 });
+    const bar = document.querySelector('.progress-bar');
+    expect(bar.style.width).toBe('10%');
   });
 });
 

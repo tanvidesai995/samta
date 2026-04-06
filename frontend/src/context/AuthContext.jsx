@@ -4,7 +4,7 @@
  * Global authentication state management using React Context.
  *
  * Provides:
- *   - user: current authenticated user ({ id, uid, name }) or null
+ *   - user: current authenticated user ({ id, uid, name, role }) or null
  *   - token: JWT string or null
  *   - language: current assessment language ('en' | 'hi')
  *   - isLoading: true while restoring session from localStorage
@@ -23,6 +23,15 @@ import * as api from '../services/api';
 import { DEFAULT_LANGUAGE } from '../constants/languages';
 
 const AuthContext = createContext(null);
+
+function normalizeUser(userData) {
+  return {
+    id: userData.id,
+    uid: userData.uid,
+    name: userData.name,
+    role: userData.role,
+  };
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -46,6 +55,7 @@ export function AuthProvider({ children }) {
 
       if (storedToken) {
         try {
+<<<<<<< HEAD
           const timeout = new Promise((_, reject) =>
             setTimeout(() => reject(new Error('timeout')), 8000)
           );
@@ -54,6 +64,13 @@ export function AuthProvider({ children }) {
           setToken(storedToken);
         } catch {
           // Token is invalid, expired, or server took too long — clean up
+=======
+          const data = await api.getMe();
+          setUser(normalizeUser(data.user ?? data));
+          setToken(storedToken);
+        } catch {
+          // Token is invalid or expired. Clean up.
+>>>>>>> review-findings-remediation
           localStorage.removeItem('samta_token');
         }
       }
@@ -68,7 +85,7 @@ export function AuthProvider({ children }) {
    * Persists auth state after successful login or register.
    */
   function persistAuth(userData, jwtToken) {
-    setUser(userData);
+    setUser(normalizeUser(userData));
     setToken(jwtToken);
     localStorage.setItem('samta_token', jwtToken);
   }
@@ -80,7 +97,7 @@ export function AuthProvider({ children }) {
    */
   const loginUser = useCallback(async (uid, password) => {
     const data = await api.login({ uid, password });
-    persistAuth({ uid: data.uid, name: data.name }, data.token);
+    persistAuth(data.user ?? data, data.token);
     return data;
   }, []);
 
@@ -92,12 +109,12 @@ export function AuthProvider({ children }) {
    */
   const registerUser = useCallback(async (name, password) => {
     const data = await api.register({ name, password });
-    persistAuth({ uid: data.uid, name: data.name }, data.token);
+    persistAuth(data.user ?? data, data.token);
     return data;
   }, []);
 
   /**
-   * Log out — clears all auth state and localStorage.
+   * Log out clears all auth state and localStorage.
    */
   const logout = useCallback(() => {
     setUser(null);

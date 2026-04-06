@@ -19,7 +19,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 
-// ─── Mocks ────────────────────────────────────────────────────────────────────
+// Mocks
 
 // Mock navigation
 const mockNavigate = vi.fn();
@@ -48,7 +48,7 @@ vi.mock('../src/context/AuthContext', () => ({
 
 import { LoginPage } from '../src/pages/LoginPage';
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
+// Helpers
 
 function renderLoginPage() {
   return render(
@@ -58,7 +58,7 @@ function renderLoginPage() {
   );
 }
 
-// ─── Tests ────────────────────────────────────────────────────────────────────
+// Tests
 
 describe('LoginPage', () => {
   beforeEach(() => {
@@ -76,7 +76,7 @@ describe('LoginPage', () => {
     });
 
     it('calls login with uppercase UID and password on submit', async () => {
-      mockLogin.mockResolvedValueOnce({ uid: 'SAMTA-TEST', name: 'Test User' });
+      mockLogin.mockResolvedValueOnce({ id: 'user-1', uid: 'SAMTA-TEST', name: 'Test User', role: 'user' });
       renderLoginPage();
 
       await userEvent.type(screen.getByLabelText(/login id/i), 'samta-test');
@@ -89,7 +89,7 @@ describe('LoginPage', () => {
     });
 
     it('navigates to /language-select after successful login', async () => {
-      mockLogin.mockResolvedValueOnce({ uid: 'SAMTA-TEST', name: 'Test' });
+      mockLogin.mockResolvedValueOnce({ id: 'admin-1', uid: 'SAMTA-TEST', name: 'Test', role: 'admin' });
       renderLoginPage();
 
       await userEvent.type(screen.getByLabelText(/login id/i), 'SAMTA-TEST');
@@ -128,8 +128,10 @@ describe('LoginPage', () => {
 
     it('calls register with name and password', async () => {
       mockRegister.mockResolvedValueOnce({
+        id: 'user-2',
         uid: 'SAMTA-NEW1',
         name: 'New User',
+        role: 'user',
         message: 'Registration successful',
       });
       renderLoginPage();
@@ -146,8 +148,10 @@ describe('LoginPage', () => {
 
     it('shows UID acknowledgement screen after successful registration', async () => {
       mockRegister.mockResolvedValueOnce({
+        id: 'user-2',
         uid: 'SAMTA-NEW1',
         name: 'New User',
+        role: 'user',
       });
       renderLoginPage();
 

@@ -91,6 +91,8 @@ async function stt(req, res, next) {
       });
     }
 
+    assertWavBuffer(req.file.buffer);
+
     // req.file.buffer contains the uploaded WAV audio
     assertWavBuffer(req.file.buffer);
     const result = await sarvamService.speechToText(req.file.buffer, language);

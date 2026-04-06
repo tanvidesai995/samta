@@ -11,6 +11,9 @@ require('./setup');
 const request = require('supertest');
 const jwt = require('jsonwebtoken');
 
+let mockSessionStatus = 'IN_PROGRESS';
+let mockCurrentIndex = 0;
+
 // ─── Mock Prisma ──────────────────────────────────────────────────────────────
 jest.mock('@prisma/client', () => {
   const mockSession = {
@@ -52,21 +55,18 @@ jest.mock('@prisma/client', () => {
     clarificationUsed: false,
   };
 
-  let sessionStatus = 'IN_PROGRESS';
-  let currentIndex = 0;
-
   const mockPrismaInstance = {
     session: {
       findFirst: jest.fn().mockResolvedValue(null),
       create: jest.fn().mockResolvedValue({ ...mockSession }),
       findUnique: jest.fn().mockImplementation(({ where }) => {
-        if (where.id === 'session-uuid-1') return Promise.resolve({ ...mockSession, status: sessionStatus });
+        if (where.id === 'session-uuid-1') return Promise.resolve({ ...mockSession, status: mockSessionStatus });
         if (where.id === 'other-user-session') return Promise.resolve({ ...mockSession, id: 'other-user-session', userId: 'other-user-uuid' });
         return Promise.resolve(null);
       }),
       update: jest.fn().mockImplementation(({ data }) => {
-        if (data.status) sessionStatus = data.status;
-        if (data.currentQuestionIndex !== undefined) currentIndex = data.currentQuestionIndex;
+        if (data.status) mockSessionStatus = data.status;
+        if (data.currentQuestionIndex !== undefined) mockCurrentIndex = data.currentQuestionIndex;
         return Promise.resolve({ ...mockSession, ...data });
       }),
     },
@@ -120,10 +120,22 @@ function makeToken(userId = 'user-uuid-1', uid = 'SAMTA-TEST', role = 'user') {
 
 const VALID_TOKEN = makeToken();
 const ADMIN_TOKEN = makeToken('admin-uuid', 'SAMTA-ADMIN', 'admin');
+<<<<<<< HEAD
 const VALID_WAV_BUFFER = Buffer.from('RIFFxxxxWAVE', 'ascii');
+=======
+const VALID_WAV_BUFFER = Buffer.concat([
+  Buffer.from('RIFF', 'ascii'),
+  Buffer.alloc(4),
+  Buffer.from('WAVE', 'ascii'),
+  Buffer.from('fmt ', 'ascii'),
+  Buffer.alloc(20),
+]);
+>>>>>>> review-findings-remediation
 
 // ─── Setup mocks ──────────────────────────────────────────────────────────────
 beforeEach(() => {
+  mockSessionStatus = 'IN_PROGRESS';
+  mockCurrentIndex = 0;
   jest.clearAllMocks();
 
   // STT mock — classifyTurn reads the transcript to score
@@ -414,6 +426,20 @@ describe('POST /api/sessions/:id/turn', () => {
       .field('language', 'en');
 
     expect(res.status).toBe(404);
+  });
+
+  it('rejects mislabeled non-wav uploads on session turn', async () => {
+    const res = await request(app)
+      .post('/api/sessions/session-uuid-1/turn')
+      .set('Authorization', `Bearer ${VALID_TOKEN}`)
+      .attach('audio', Buffer.from('not-a-real-wav'), {
+        filename: 'response.wav',
+        contentType: 'audio/wav',
+      })
+      .field('language', 'en');
+
+    expect(res.status).toBe(422);
+    expect(res.body.message).toMatch(/wav/i);
   });
 });
 
