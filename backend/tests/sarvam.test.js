@@ -16,10 +16,6 @@ require('./setup');
 const request = require('supertest');
 const jwt = require('jsonwebtoken');
 const sarvamService = require('../src/services/sarvam.service');
-<<<<<<< HEAD
-const jwt = require('jsonwebtoken');
-const request = require('supertest');
-=======
 const app = require('../src/app');
 
 function makeToken(userId = 'user-uuid-1', uid = 'SAMTA-TEST', role = 'user') {
@@ -31,7 +27,7 @@ function makeToken(userId = 'user-uuid-1', uid = 'SAMTA-TEST', role = 'user') {
 }
 
 const VALID_TOKEN = makeToken();
->>>>>>> review-findings-remediation
+
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -56,15 +52,8 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-function makeToken(userId = 'user-uuid-1', uid = 'SAMTA-TEST', role = 'user') {
-  return jwt.sign(
-    { sub: userId, uid, name: 'Test User', role },
-    process.env.JWT_SECRET,
-    { expiresIn: '1h' }
-  );
-}
-
 // ─── TTS tests ────────────────────────────────────────────────────────────────
+
 
 describe('sarvamService.textToSpeech', () => {
   it('returns a Buffer decoded from data.audios[0]', async () => {

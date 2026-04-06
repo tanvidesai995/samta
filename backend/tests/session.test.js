@@ -120,9 +120,6 @@ function makeToken(userId = 'user-uuid-1', uid = 'SAMTA-TEST', role = 'user') {
 
 const VALID_TOKEN = makeToken();
 const ADMIN_TOKEN = makeToken('admin-uuid', 'SAMTA-ADMIN', 'admin');
-<<<<<<< HEAD
-const VALID_WAV_BUFFER = Buffer.from('RIFFxxxxWAVE', 'ascii');
-=======
 const VALID_WAV_BUFFER = Buffer.concat([
   Buffer.from('RIFF', 'ascii'),
   Buffer.alloc(4),
@@ -130,7 +127,6 @@ const VALID_WAV_BUFFER = Buffer.concat([
   Buffer.from('fmt ', 'ascii'),
   Buffer.alloc(20),
 ]);
->>>>>>> review-findings-remediation
 
 // ─── Setup mocks ──────────────────────────────────────────────────────────────
 beforeEach(() => {

@@ -146,11 +146,7 @@ export function useAssessmentSession() {
         const selectedMimeType = getSupportedRecorderMimeType();
         if (!selectedMimeType) {
           stream.getTracks().forEach((track) => track.stop());
-<<<<<<< HEAD
           setError('This browser does not support audio recording. Please try Chrome or Safari.');
-=======
-          setError('This browser cannot record WAV audio for the assessment.');
->>>>>>> review-findings-remediation
           setIsListening(false);
           return;
         }

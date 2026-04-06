@@ -55,22 +55,14 @@ export function AuthProvider({ children }) {
 
       if (storedToken) {
         try {
-<<<<<<< HEAD
           const timeout = new Promise((_, reject) =>
             setTimeout(() => reject(new Error('timeout')), 8000)
           );
           const data = await Promise.race([api.getMe(), timeout]);
-          setUser(data.user);
-          setToken(storedToken);
-        } catch {
-          // Token is invalid, expired, or server took too long — clean up
-=======
-          const data = await api.getMe();
           setUser(normalizeUser(data.user ?? data));
           setToken(storedToken);
         } catch {
-          // Token is invalid or expired. Clean up.
->>>>>>> review-findings-remediation
+          // Token is invalid, expired, or server took too long — clean up
           localStorage.removeItem('samta_token');
         }
       }
