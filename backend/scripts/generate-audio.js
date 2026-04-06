@@ -6,18 +6,66 @@
  *
  * Run from the backend/ directory:
  *   node scripts/generate-audio.js
+ *   node scripts/generate-audio.js --lang en --keys question_1,retry_1
  *
  * Requires SARVAM_TTS_API_KEY in backend/.env
  */
 
-require('dotenv').config({ path: require('path').join(__dirname, '../.env') });
 const fs = require('fs');
 const path = require('path');
 
+try {
+  require('dotenv').config({ path: require('path').join(__dirname, '../.env') });
+} catch (err) {
+  if (err.code !== 'MODULE_NOT_FOUND') {
+    throw err;
+  }
+}
+
 const TTS_API_KEY = process.env.SARVAM_TTS_API_KEY;
-if (!TTS_API_KEY) {
-  console.error('❌ SARVAM_TTS_API_KEY not set in .env');
-  process.exit(1);
+
+function parseArgs(argv) {
+  const args = { lang: null, keys: new Set(), help: false };
+
+  for (let i = 2; i < argv.length; i += 1) {
+    const token = argv[i];
+
+    if (token === '--help' || token === '-h') {
+      args.help = true;
+      continue;
+    }
+
+    if (token === '--lang') {
+      args.lang = argv[i + 1] || null;
+      i += 1;
+      continue;
+    }
+
+    if (token === '--keys') {
+      const raw = argv[i + 1] || '';
+      raw
+        .split(',')
+        .map((key) => key.trim())
+        .filter(Boolean)
+        .forEach((key) => args.keys.add(key));
+      i += 1;
+    }
+  }
+
+  return args;
+}
+
+const cli = parseArgs(process.argv);
+
+if (cli.help) {
+  console.log([
+    'Usage: node scripts/generate-audio.js [--lang en|hi] [--keys key1,key2]',
+    '',
+    'Examples:',
+    '  node scripts/generate-audio.js',
+    '  node scripts/generate-audio.js --lang en --keys question_1,retry_1',
+  ].join('\n'));
+  process.exit(0);
 }
 
 const OUT = {
@@ -27,6 +75,42 @@ const OUT = {
 
 const SPEAKERS = { en: 'shubh', hi: 'ritu' };
 const LANG_CODES = { en: 'en-IN', hi: 'hi-IN' };
+const QUESTION_SILENCE_MS = 300;
+
+function prependSilenceToWav(buffer, silenceMs) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 44) {
+    throw new Error('Expected a standard WAV buffer');
+  }
+
+  if (
+    buffer.toString('ascii', 0, 4) !== 'RIFF' ||
+    buffer.toString('ascii', 8, 12) !== 'WAVE' ||
+    buffer.toString('ascii', 12, 16) !== 'fmt ' ||
+    buffer.toString('ascii', 36, 40) !== 'data'
+  ) {
+    throw new Error('Expected a standard PCM WAV layout');
+  }
+
+  const blockAlign = buffer.readUInt16LE(32);
+  const sampleRate = buffer.readUInt32LE(24);
+  const riffSize = buffer.readUInt32LE(4);
+  const dataSize = buffer.readUInt32LE(40);
+  const silenceFrames = Math.max(1, Math.round((sampleRate * silenceMs) / 1000));
+  const silenceBytes = silenceFrames * blockAlign;
+
+  const output = Buffer.alloc(buffer.length + silenceBytes);
+
+  // Insert digital silence before the spoken question so playback pauses
+  // without changing the displayed text or relying on TTS punctuation quirks.
+  buffer.copy(output, 0, 0, 44);
+  Buffer.alloc(silenceBytes).copy(output, 44);
+  buffer.copy(output, 44 + silenceBytes, 44);
+
+  output.writeUInt32LE(riffSize + silenceBytes, 4);
+  output.writeUInt32LE(dataSize + silenceBytes, 40);
+
+  return output;
+}
 
 // ─── All audio entries ────────────────────────────────────────────────────────
 
@@ -101,25 +185,25 @@ const ENTRIES = [
   // ── Retry prompts (3 variations each) ─────────────────────────────────────
   {
     key: 'retry_1',
-    en: "I didn't catch that. Please say a number from 0 to 4.",
-    hi: 'मुझे समझ नहीं आया। कृपया 0 से 4 तक का नंबर बोलें।',
+    en: "I didn't catch that. Please say a number from 0 to 4, with 0 being the lowest and 4 being the highest.",
+    hi: 'मुझे समझ नहीं आया। कृपया 0 से 4 तक एक नंबर बोलें, जिसमें 0 सबसे कम और 4 सबसे अधिक हो।',
   },
   {
     key: 'retry_2',
-    en: "Sorry, I didn't get that. Could you say a number between 0 and 4?",
-    hi: 'माफ कीजिए, समझ नहीं आया। क्या आप 0 से 4 के बीच एक नंबर बोल सकते हैं?',
+    en: "Sorry, I didn't get that. Could you say a number between 0 and 4, with 0 being the lowest and 4 being the highest?",
+    hi: 'माफ कीजिए, समझ नहीं आया। क्या आप 0 से 4 के बीच एक नंबर बोल सकते हैं, जिसमें 0 सबसे कम और 4 सबसे अधिक हो?',
   },
   {
     key: 'retry_3',
-    en: 'Could you please repeat that as a number from 0 to 4?',
-    hi: 'कृपया एक बार फिर बोलें, 0 से 4 के बीच का नंबर।',
+    en: 'Could you please repeat that as a number from 0 to 4, with 0 being the lowest and 4 being the highest?',
+    hi: 'कृपया इसे 0 से 4 के बीच एक नंबर के रूप में फिर से बोलें, जिसमें 0 सबसे कम और 4 सबसे अधिक हो।',
   },
 
   // ── Scale reminder (shown after 4 retries) ────────────────────────────────
   {
     key: 'scale_reminder',
-    en: 'Please say a number from 0 to 4. 0 means Never, 1 is Almost Never, 2 is Sometimes, 3 is Fairly Often, and 4 means Very Often.',
-    hi: 'कृपया 0 से 4 तक का एक नंबर बोलें। 0 का मतलब है कभी नहीं, 1 का मतलब है लगभग कभी नहीं, 2 का मतलब है कभी-कभी, 3 का मतलब है अक्सर, और 4 का मतलब है हमेशा।',
+    en: 'Please say a number from 0 to 4, where 0 is the lowest and 4 is the highest. 0 means Never, 1 is Almost Never, 2 is Sometimes, 3 is Fairly Often, and 4 means Very Often.',
+    hi: 'कृपया 0 से 4 तक एक नंबर बोलें, जहाँ 0 सबसे कम और 4 सबसे अधिक है। 0 का मतलब है कभी नहीं, 1 का मतलब है लगभग कभी नहीं, 2 का मतलब है कभी-कभी, 3 का मतलब है अक्सर, और 4 का मतलब है हमेशा।',
   },
 
   // ── Completion ─────────────────────────────────────────────────────────────
@@ -166,11 +250,43 @@ async function main() {
   fs.mkdirSync(OUT.en, { recursive: true });
   fs.mkdirSync(OUT.hi, { recursive: true });
 
+  const hasMatchingWork = ENTRIES.some((entry) => {
+    if (cli.keys.size > 0 && !cli.keys.has(entry.key)) {
+      return false;
+    }
+
+    return ['en', 'hi'].some((lang) => {
+      if (cli.lang && lang !== cli.lang) {
+        return false;
+      }
+
+      return Boolean(entry[lang]);
+    });
+  });
+
+  if (!hasMatchingWork) {
+    console.log('\nDone. 0 generated, 0 failed.');
+    return;
+  }
+
+  if (!TTS_API_KEY) {
+    console.error('❌ SARVAM_TTS_API_KEY not set in .env');
+    process.exit(1);
+  }
+
   let passed = 0;
   let failed = 0;
 
   for (const entry of ENTRIES) {
     for (const lang of ['en', 'hi']) {
+      if (cli.lang && lang !== cli.lang) {
+        continue;
+      }
+
+      if (cli.keys.size > 0 && !cli.keys.has(entry.key)) {
+        continue;
+      }
+
       const text = entry[lang];
       if (!text) continue; // e.g. ack_6 has no Hindi
 
@@ -185,7 +301,10 @@ async function main() {
 
       try {
         const buffer = await generateAudio(text, lang);
-        fs.writeFileSync(outPath, buffer);
+        const outputBuffer = entry.key.startsWith('question_')
+          ? prependSilenceToWav(buffer, QUESTION_SILENCE_MS)
+          : buffer;
+        fs.writeFileSync(outPath, outputBuffer);
         console.log(`  ✅ ${lang}/${entry.key}.wav`);
         passed++;
       } catch (err) {
