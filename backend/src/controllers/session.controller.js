@@ -121,16 +121,12 @@ async function submitTurn(req, res, next) {
     // Get transcript: from STT (audio) or directly from text input
     let transcript;
     if (req.file) {
-<<<<<<< HEAD
       // Only enforce WAV signature for files that claim to be WAV.
       // Browsers like Chrome record in webm and we allow that as a fallback.
       const mimeType = req.file.mimetype || '';
       if (mimeType.includes('wav')) {
         assertWavBuffer(req.file.buffer);
       }
-=======
-      assertWavBuffer(req.file.buffer);
->>>>>>> review-findings-remediation
       const { transcript: sttTranscript } = await sarvamService.speechToText(req.file.buffer, language);
       transcript = sttTranscript || '';
     } else {
