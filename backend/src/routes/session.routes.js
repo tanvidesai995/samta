@@ -47,4 +47,7 @@ router.get('/:id', sessionController.getSession);
 // Abandon an in-progress session
 router.patch('/:id/abandon', sessionController.abandonSession);
 
+// Pause an in-progress session (can be resumed later via POST /sessions)
+router.patch('/:id/pause', sessionController.pauseSession);
+
 module.exports = router;

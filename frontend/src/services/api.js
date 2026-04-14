@@ -260,6 +260,16 @@ export async function abandonSession(sessionId) {
   return apiFetch(`/sessions/${sessionId}/abandon`, { method: 'PATCH' });
 }
 
+/**
+ * Pauses an in-progress session so it can be resumed later.
+ *
+ * @param {string} sessionId
+ * @returns {Promise<{ success }>}
+ */
+export async function pauseSession(sessionId) {
+  return apiFetch(`/sessions/${sessionId}/pause`, { method: 'PATCH' });
+}
+
 // Admin
 
 /**

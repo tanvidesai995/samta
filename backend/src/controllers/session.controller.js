@@ -35,6 +35,40 @@ async function createSession(req, res, next) {
       return res.status(422).json({ success: false, message: "language must be 'en' or 'hi'" });
     }
 
+    // Fetch all 10 questions (needed for both new and resumed sessions)
+    const questions = await prisma.question.findMany({
+      orderBy: { orderIndex: 'asc' },
+    });
+
+    if (questions.length === 0) {
+      return next(new Error('No questions found in database'));
+    }
+
+    const allQuestions = questions.map((q) => ({
+      questionIndex: q.orderIndex - 1, // 0-based
+      questionText: language === 'hi' ? q.textHi : q.textEn,
+    }));
+
+    // Resume any existing PAUSED session for this user (same or any language)
+    const paused = await prisma.session.findFirst({
+      where: { userId: req.user.id, status: 'PAUSED' },
+      orderBy: { startedAt: 'desc' },
+    });
+    if (paused) {
+      await prisma.session.update({
+        where: { id: paused.id },
+        data: { status: 'IN_PROGRESS' },
+      });
+      return res.status(200).json({
+        success: true,
+        sessionId: paused.id,
+        currentQuestionIndex: paused.currentQuestionIndex,
+        totalQuestions: TOTAL_QUESTIONS,
+        allQuestions,
+        isResuming: true,
+      });
+    }
+
     // Auto-abandon any existing IN_PROGRESS session (prevents stale session lockout)
     const existing = await prisma.session.findFirst({
       where: { userId: req.user.id, status: 'IN_PROGRESS' },
@@ -56,26 +90,13 @@ async function createSession(req, res, next) {
       },
     });
 
-    // Fetch all 10 questions
-    const questions = await prisma.question.findMany({
-      orderBy: { orderIndex: 'asc' },
-    });
-
-    if (questions.length === 0) {
-      return next(new Error('No questions found in database'));
-    }
-
-    const allQuestions = questions.map((q) => ({
-      questionIndex: q.orderIndex - 1, // 0-based
-      questionText: language === 'hi' ? q.textHi : q.textEn,
-    }));
-
     return res.status(201).json({
       success: true,
       sessionId: session.id,
       currentQuestionIndex: 0,
       totalQuestions: TOTAL_QUESTIONS,
       allQuestions,
+      isResuming: false,
     });
   } catch (err) {
     next(err);
@@ -351,4 +372,36 @@ async function abandonSession(req, res, next) {
   }
 }
 
-module.exports = { createSession, submitTurn, getSession, abandonSession };
+// ─── pauseSession ─────────────────────────────────────────────────────────────
+
+/**
+ * PATCH /api/sessions/:id/pause
+ * Marks an in-progress session as PAUSED so it can be resumed later.
+ */
+async function pauseSession(req, res, next) {
+  try {
+    const { id } = req.params;
+
+    const session = await prisma.session.findUnique({ where: { id } });
+    if (!session) {
+      return res.status(404).json({ success: false, message: 'Session not found' });
+    }
+    if (session.userId !== req.user.id) {
+      return res.status(403).json({ success: false, message: 'Forbidden' });
+    }
+    if (session.status !== 'IN_PROGRESS') {
+      return res.status(409).json({ success: false, message: 'Session is not in progress' });
+    }
+
+    await prisma.session.update({
+      where: { id },
+      data: { status: 'PAUSED' },
+    });
+
+    return res.status(200).json({ success: true, message: 'Session paused' });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { createSession, submitTurn, getSession, abandonSession, pauseSession };

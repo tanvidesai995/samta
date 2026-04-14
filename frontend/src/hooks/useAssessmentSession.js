@@ -13,7 +13,7 @@
  */
 
 import { useState, useRef, useCallback } from 'react';
-import { createSession, submitTurn } from '../services/api';
+import { createSession, submitTurn, pauseSession } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { getSupportedRecorderMimeType } from '../utils/mediaRecorder';
 
@@ -25,6 +25,7 @@ export function useAssessmentSession() {
   const [currentQuestionText, setCurrentQuestionText] = useState('');
   const [lastTranscript, setLastTranscript] = useState('');
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isPreparingMic, setIsPreparingMic] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
@@ -57,6 +58,7 @@ export function useAssessmentSession() {
   /**
    * Plays a pre-recorded audio file from /public/audio/{lang}/{key}.wav.
    * Resolves when the audio ends or errors.
+   * Fades in over 80ms to mask any initial audio-context pop/click.
    */
   const playAudioFile = useCallback(
     (key) => {
@@ -65,6 +67,7 @@ export function useAssessmentSession() {
 
       return new Promise((resolve) => {
         const audio = new Audio(`/audio/${lang}/${key}.wav`);
+        audio.volume = 0;
         activeAudioRef.current = audio;
 
         let settled = false;
@@ -77,7 +80,23 @@ export function useAssessmentSession() {
 
         audio.onended = finish;
         audio.onerror = finish;
-        audio.play().catch(finish);
+
+        audio.play().then(() => {
+          // Fade volume from 0 → 1 over 80ms to prevent initial click
+          const FADE_MS = 80;
+          const start = Date.now();
+          const ramp = () => {
+            if (!activeAudioRef.current || activeAudioRef.current !== audio) return;
+            const elapsed = Date.now() - start;
+            if (elapsed < FADE_MS) {
+              audio.volume = elapsed / FADE_MS;
+              requestAnimationFrame(ramp);
+            } else {
+              audio.volume = 1;
+            }
+          };
+          requestAnimationFrame(ramp);
+        }).catch(finish);
       });
     },
     [language, stopActiveAudio]
@@ -107,6 +126,10 @@ export function useAssessmentSession() {
         setQuestionIndex(data.questionIndex);
         setLastTranscript(data.transcript || '');
         setIsProcessing(false);
+
+        // Brief pause to let the browser audio context settle after recording
+        // (prevents a loud pop/click at the start of playback audio)
+        await new Promise((r) => setTimeout(r, 120));
 
         if (data.isComplete) {
           // Play ack only; complete.wav plays on CompletePage
@@ -138,7 +161,8 @@ export function useAssessmentSession() {
   const startRecording = useCallback(
     async (currentSessionId) => {
       try {
-        setIsListening(true);
+        // Phase 1: acquiring mic — show "Get ready to speak"
+        setIsPreparingMic(true);
         chunksRef.current = [];
         textSubmittedRef.current = false;
 
@@ -146,8 +170,8 @@ export function useAssessmentSession() {
         const selectedMimeType = getSupportedRecorderMimeType();
         if (!selectedMimeType) {
           stream.getTracks().forEach((track) => track.stop());
+          setIsPreparingMic(false);
           setError('This browser does not support audio recording. Please try Chrome or Safari.');
-          setIsListening(false);
           return;
         }
 
@@ -164,6 +188,7 @@ export function useAssessmentSession() {
           stream.getTracks().forEach((t) => t.stop());
           clearTimeout(silenceTimerRef.current);
           setIsListening(false);
+          setIsPreparingMic(false);
 
           if (textSubmittedRef.current) {
             textSubmittedRef.current = false;
@@ -176,12 +201,17 @@ export function useAssessmentSession() {
 
         mediaRecorder.start();
 
+        // Phase 2: mic is live — update UI to "Listening..."
+        setIsPreparingMic(false);
+        setIsListening(true);
+
         silenceTimerRef.current = setTimeout(() => {
           if (mediaRecorderRef.current?.state === 'recording') {
             mediaRecorderRef.current.stop();
           }
         }, 5000);
       } catch {
+        setIsPreparingMic(false);
         setIsListening(false);
         setError('Microphone permission denied. Please allow microphone access and try again.');
       }
@@ -204,6 +234,33 @@ export function useAssessmentSession() {
     [handleTurn]
   );
 
+  // ─── stopSession ─────────────────────────────────────────────────────────────
+
+  const stopSession = useCallback(async () => {
+    // Stop active recording without submitting the captured audio
+    if (mediaRecorderRef.current?.state === 'recording') {
+      textSubmittedRef.current = true; // prevent onstop from submitting
+      mediaRecorderRef.current.stop();
+    }
+    clearTimeout(silenceTimerRef.current);
+    stopActiveAudio();
+    setIsPreparingMic(false);
+    setIsListening(false);
+    setIsPlaying(false);
+
+    const idToStop = sessionIdRef.current;
+    setSessionId(null);
+    sessionIdRef.current = null;
+
+    if (idToStop) {
+      try {
+        await pauseSession(idToStop);
+      } catch {
+        // no-op: best-effort pause; session will auto-expire or be abandoned
+      }
+    }
+  }, [stopActiveAudio]);
+
   // ─── startSession ────────────────────────────────────────────────────────────
 
   const startSession = useCallback(async () => {
@@ -222,22 +279,28 @@ export function useAssessmentSession() {
       const newSessionId = data.sessionId;
       setSessionId(newSessionId);
       sessionIdRef.current = newSessionId;
-      setQuestionIndex(data.currentQuestionIndex ?? 0);
+
+      const startIndex = data.currentQuestionIndex ?? 0;
+      setQuestionIndex(startIndex);
 
       // Store question texts for display
       questionTextsRef.current = data.allQuestions || [];
 
-      // Set first question text
-      const firstQuestion = (data.allQuestions || [])[0];
-      if (firstQuestion) {
-        setCurrentQuestionText(firstQuestion.questionText);
+      // Set current question text (first for new, current for resumed)
+      const currentQ = (data.allQuestions || [])[startIndex];
+      if (currentQ) {
+        setCurrentQuestionText(currentQ.questionText);
       }
 
       setIsProcessing(false);
 
-      // Play intro then first question
+      // For a resumed session skip the intro; for a new session play the full intro
       setIsPlaying(true);
-      await playAudioSequence(['intro', 'question_1']);
+      if (data.isResuming) {
+        await playAudioSequence(['scale_reminder', `question_${startIndex + 1}`]);
+      } else {
+        await playAudioSequence(['intro', 'scale_reminder', 'question_1']);
+      }
       setIsPlaying(false);
 
       await startRecording(newSessionId);
@@ -254,11 +317,13 @@ export function useAssessmentSession() {
     currentQuestionText,
     lastTranscript,
     isPlaying,
+    isPreparingMic,
     isListening,
     isProcessing,
     isComplete,
     error,
     startSession,
+    stopSession,
     handleTextTurn,
   };
 }

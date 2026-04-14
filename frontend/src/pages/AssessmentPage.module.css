@@ -12,6 +12,12 @@
   transition: all 0.3s ease;
 }
 
+.pulseReady {
+  animation: pulse 2s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.45) 0%, rgba(167, 139, 250, 0.12) 70%);
+  border-color: rgba(167, 139, 250, 0.6);
+}
+
 .pulseActive {
   animation: pulse 1.4s ease-in-out infinite;
   background: radial-gradient(circle, rgba(124, 58, 237, 0.7) 0%, rgba(167, 139, 250, 0.2) 70%);

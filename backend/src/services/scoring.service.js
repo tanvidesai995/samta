@@ -21,11 +21,18 @@ const SCORE_MAP = {
     4: ['very often', 'always', 'constantly', 'all the time', 'four', '4'],
   },
   hi: {
-    0: ['kabhi nahi', 'bilkul nahi', 'nahi', 'zero', 'shunya', '0'],
-    1: ['bahut kam', 'shayad hi kabhi', 'ek', 'ek baar', '1'],
-    2: ['kabhi kabhi', 'thoda', 'kuch baar', 'do', '2'],
-    3: ['aksar', 'baar baar', 'kaafi baar', 'teen', '3'],
-    4: ['bahut aksar', 'hamesha', 'lagatar', 'roz', 'char', '4'],
+    // Roman transliterations (STT may output these)
+    0: ['kabhi nahi', 'bilkul nahi', 'nahi', 'zero', 'shunya', '0',
+        // Devanagari variants (Sarvam STT may return Devanagari script)
+        'कभी नहीं', 'बिल्कुल नहीं', 'नहीं', 'शून्य'],
+    1: ['bahut kam', 'shayad hi kabhi', 'ek', 'ek baar', '1',
+        'बहुत कम', 'शायद ही कभी', 'एक', 'एक बार'],
+    2: ['kabhi kabhi', 'kabhi-kabhi', 'thoda', 'thodi', 'kuch baar', 'kuch bar', 'do', '2',
+        'कभी कभी', 'कभी-कभी', 'थोड़ा', 'थोड़ी', 'कुछ बार', 'दो'],
+    3: ['aksar', 'baar baar', 'baar-baar', 'kaafi baar', 'kaafi bar', 'teen', '3',
+        'अक्सर', 'बार बार', 'बार-बार', 'काफी बार', 'तीन'],
+    4: ['bahut aksar', 'hamesha', 'lagatar', 'roz', 'char', '4',
+        'बहुत अक्सर', 'हमेशा', 'लगातार', 'रोज़', 'रोज', 'चार'],
   },
 };
 
@@ -66,9 +73,13 @@ function mapTranscriptToScore(transcript, language) {
   for (let score = 4; score >= 0; score--) {
     const keywords = SCORE_MAP[language][score] || [];
     for (const keyword of keywords) {
-      // Use regex with \b for word boundaries to prevent 'know' matching 'no'
-      // Replace spaces in keywords with \s+ to handle varying whitespace
-      const regexStr = '\\b' + keyword.replace(/\s+/g, '\\s+') + '\\b';
+      // \b only works for ASCII word chars. For non-ASCII (Devanagari) use
+      // space/string-start/end boundaries instead.
+      const isAscii = /^[\x00-\x7F]+$/.test(keyword);
+      const escapedKw = keyword.replace(/\s+/g, '[\\s\\-]+');
+      const regexStr = isAscii
+        ? '\\b' + escapedKw + '\\b'
+        : '(?:^|[\\s,।]|$)' + escapedKw + '(?:[\\s,।]|$)';
       const regex = new RegExp(regexStr, 'i');
       if (regex.test(lower)) {
         return score;

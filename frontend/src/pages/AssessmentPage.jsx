@@ -13,16 +13,20 @@ import { useAuth } from '../context/AuthContext';
 import { useAssessmentSession } from '../hooks/useAssessmentSession';
 import styles from './AssessmentPage.module.css';
 
+const STOP_LABEL = { en: 'Stop & Resume Later', hi: 'रोकें और बाद में जारी रखें' };
+
 const STATUS_TEXT = {
   en: {
     playing: 'Speaking...',
-    listening: 'Listening...',
+    preparingMic: 'Get ready to speak...',
+    listening: 'Listening — speak now',
     processing: 'Processing...',
     waiting: 'Get ready...',
   },
   hi: {
     playing: 'Bol raha hoon...',
-    listening: 'Sun raha hoon...',
+    preparingMic: 'Bolne ke liye taiyaar ho jaiye...',
+    listening: 'Sun raha hoon — abhi bolein',
     processing: 'Prakriya ho raha hai...',
     waiting: 'Tayaar ho jaiye...',
   },
@@ -42,13 +46,20 @@ export function AssessmentPage() {
     currentQuestionText,
     lastTranscript,
     isPlaying,
+    isPreparingMic,
     isListening,
     isProcessing,
     isComplete,
     error,
     startSession,
+    stopSession,
     handleTextTurn,
   } = useAssessmentSession();
+
+  const handleStop = async () => {
+    await stopSession();
+    navigate('/language-select');
+  };
 
   const [textInput, setTextInput] = useState('');
 
@@ -69,6 +80,8 @@ export function AssessmentPage() {
     ? statusMap.playing
     : isListening
     ? statusMap.listening
+    : isPreparingMic
+    ? statusMap.preparingMic
     : isProcessing
     ? statusMap.processing
     : statusMap.waiting;
@@ -103,10 +116,19 @@ export function AssessmentPage() {
         {displayQuestionNumber} / {totalQuestions}
       </span>
 
+      {/* Stop / pause session */}
+      <button
+        onClick={handleStop}
+        className="fixed top-3 left-5 text-xs text-white/40 hover:text-white/70 transition-colors border-none bg-transparent cursor-pointer px-0 py-0"
+        title={STOP_LABEL[lang] || STOP_LABEL.en}
+      >
+        ✕ {STOP_LABEL[lang] || STOP_LABEL.en}
+      </button>
+
       {/* Central content */}
       <div className="flex flex-col items-center gap-6 w-full max-w-lg">
         {/* Animated pulse circle */}
-        <div className={`${styles.pulseCircle} ${isListening ? styles.pulseActive : ''}`} />
+        <div className={`${styles.pulseCircle} ${isListening ? styles.pulseActive : isPreparingMic ? styles.pulseReady : ''}`} />
 
         <p className="text-2xl font-semibold text-white/90 tracking-wide text-center m-0" aria-live="polite">
           {statusText}

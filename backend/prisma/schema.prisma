@@ -45,6 +45,7 @@ model Session {
 
 enum SessionStatus {
   IN_PROGRESS
+  PAUSED
   COMPLETED
   ABANDONED
 }
